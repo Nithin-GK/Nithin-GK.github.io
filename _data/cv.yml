@@ -23,13 +23,13 @@
       institution: "Google Beam (Hosts: Jungyeon Park, Srinivas Kaza)"
       year: "2024-12 - 2025-03"
       description:
-        - "Designed a transformer that predicts a new view of a scene from two photographs (ICCV 2025)."
+        - "Designed a transformer that predicts a new view of a scene from two photographs (ICCV 2025). Google filed a U.S. patent application for the method."
         - "Trained the model with diffusion-generated views to improve reconstruction of unfamiliar scenes."
     - title: "Research Intern"
       institution: "Deep Imagination Research, NVIDIA (Mentors: J.P. Lewis, Ming-Yu Liu)"
       year: "2024-04 - 2024-12"
       description:
-        - "Built a system that identifies the parts of a 3D mesh and estimates each part’s material and physical properties."
+        - "Built a system that identifies the parts of a 3D mesh and estimates each part’s material and physical properties. NVIDIA filed a U.S. patent application for the system."
     - title: "Research Intern"
       institution: "Adobe Inc (Mentor: Yuqian Zhou)"
       year: "2023-05 - 2023-08"

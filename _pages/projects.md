@@ -13,8 +13,8 @@ internships:
   - key: nvidia-mesh-properties
     title: Parts and materials in 3D meshes
     summary: I built a system that finds the parts of a 3D mesh and estimates what each part is made of, so the model can assign physical properties to its surface.
-    image: /assets/img/showcase/nvidia-patent-fig3.webp
-    alt: Figure 3 from the published patent application shows an input furniture mesh, part clusters, and material labels.
+    image: /assets/img/showcase/nvidia-materials-feature.webp
+    alt: A wooden dresser and an upholstered barstool beside color-coded estimates of their materials.
   - key: control2control
     summary: I developed Control2Control for edits you can draw. A sketch can add glasses to a corgi, and moving a box can shift a cup across a table.
     alt: A sketch of glasses, the original corgi, and the edited corgi wearing sunglasses.

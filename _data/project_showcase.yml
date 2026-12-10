@@ -534,9 +534,10 @@
         [
           {
             "label": "Parts and materials",
-            "src": "/assets/img/showcase/nvidia-patent-fig3.webp",
-            "caption": "The colors show how the system groups a piece of furniture into parts before assigning a material to each part.",
-            "alt": "A furniture mesh, its parts grouped into clusters, and the material assigned to each region.",
+            "src": "/assets/img/showcase/nvidia-mesh-properties-1.webp",
+            "preview": "/assets/img/showcase/nvidia-mesh-properties-1-preview.webp",
+            "caption": "On the left, each color marks a different part of an object. On the right, colors show the predicted materials. The dresser’s cabinet is labeled wood and its handles are labeled metal.",
+            "alt": "Figure 1 from SmartTagger. Color-coded parts of four objects appear on the left. On the right, a dresser and a barstool are paired with material maps and their color keys.",
             "featured": true,
           },
           {

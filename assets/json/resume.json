@@ -40,7 +40,7 @@
       "position": "Research Intern",
       "startDate": "2024-12-01",
       "endDate": "2025-03-01",
-      "summary": "Designed a transformer that predicts a new view of a scene from two photographs (ICCV 2025).",
+      "summary": "Designed a transformer that predicts a new view of a scene from two photographs (ICCV 2025). Google filed a U.S. patent application for the method.",
       "highlights": ["Trained the model with diffusion-generated views to improve reconstruction of unfamiliar scenes."]
     },
     {
@@ -48,7 +48,7 @@
       "position": "Research Intern",
       "startDate": "2024-04-01",
       "endDate": "2024-12-01",
-      "summary": "Built a system that identifies the parts of a 3D mesh and estimates each part’s material and physical properties.",
+      "summary": "Built a system that identifies the parts of a 3D mesh and estimates each part’s material and physical properties. NVIDIA filed a U.S. patent application for the system.",
       "highlights": []
     },
     {

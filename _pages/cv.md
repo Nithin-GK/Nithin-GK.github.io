@@ -4,7 +4,7 @@ permalink: /cv/
 title: CV
 nav: true
 nav_order: 3
-cv_pdf: Nithin_CV.pdf?v=e7bdc91b15b8
+cv_pdf: Nithin_CV.pdf?v=4e7fffed2cb4
 description:
 toc:
   sidebar: left
