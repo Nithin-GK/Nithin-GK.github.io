@@ -3,33 +3,62 @@ layout: project-showcase
 ---
 {% assign project = site.data.research_projects[page.project_key] %}
 {% assign story = site.data.project_showcase[page.project_key] %}
-<article class="case-study">
+<article class="case-study research-article">
   <header class="case-hero">
     <div class="showcase-container">
-      <a class="case-back" href="{{ '/projects/' | relative_url }}">← All projects</a>
-      <p class="showcase-eyebrow">
-        {% if project.company %}{{ project.company }} · {{ project.period }} · {% endif %}
-        {% if project.presentation_status %}
-          {{ project.presentation_status }}
-        {% else %}
-          {{ project.venue }}
-          {{ project.year }}
+      <a class="case-back" href="{{ '/projects/' | relative_url }}">← Projects</a>
+      <div class="case-masthead">
+        <p class="showcase-eyebrow">
+          {% if project.company %}{{ project.company }} · {% endif %}
+          {% if project.presentation_status -%}
+            {{- project.period }} · {{ project.presentation_status -}}
+          {%- else -%}
+            {{- project.venue }}
+            {{ project.year -}}
+          {%- endif %}
+          {% if story.role %} · {{ story.role }}{% endif %}
+        </p>
+        <h1>{{ project.title }}</h1>
+        {% if project.bib_key %}
+          <div class="case-author-line" aria-label="Paper authors">
+            {% bibliography --template project-authors --group_by none --query @*[key={{project.bib_key}}] %}
+          </div>
         {% endif %}
-        {% if story.role %} · {{ story.role }}{% endif %}
-      </p>
-      <h1>{{ project.title }}</h1>
-      <p class="case-pitch">{{ story.pitch }}</p>
-      <nav class="case-section-nav" aria-label="Case study sections">
-        <a href="#results">Results</a><a href="#method">Method</a><a href="#slides">Presentation</a>
-        {%- for link in project.links -%}
-          <a class="case-source-link" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }} ↗</a>
-        {%- endfor %}
-      </nav>
+        {% if project.links.size > 0 %}
+          <nav class="case-resources" aria-label="Project resources">
+            {% for link in project.links %}
+              <a href="{{ link.url }}">
+                {{- link.label -}}
+                <span aria-hidden="true"> ↗</span></a
+              >
+            {% endfor %}
+          </nav>
+        {% endif %}
+      </div>
     </div>
   </header>
   <div class="showcase-container case-body">
-    <section class="case-examples" id="examples" aria-label="Project images">
-      {% if story.edit_panels %}
+    <section class="case-examples case-lead" id="examples" aria-label="Project demonstration">
+      {% if story.video %}
+        <figure class="case-motion">
+          <video
+            controls
+            loop
+            muted
+            playsinline
+            preload="none"
+            width="1344"
+            height="768"
+            poster="{{ story.video.poster | relative_url }}"
+            aria-label="Novel views reconstructed from two photographs"
+            aria-describedby="motion-caption"
+          >
+            <source src="{{ story.video.src | relative_url }}" type="video/mp4">
+            <a href="{{ story.video.src | relative_url }}">Play the reconstruction video</a>
+          </video>
+          <figcaption id="motion-caption">{{ story.video.caption }}</figcaption>
+        </figure>
+      {% elsif story.edit_panels %}
         {% if story.comparison_slider %}
           {% assign original = story.edit_panels[0] %}
           {% assign sketch = story.edit_panels[1] %}
@@ -66,18 +95,13 @@ layout: project-showcase
           </div>
         {% endif %}
         <p class="case-media-caption">{{ story.edit_caption }}</p>
+      {% else %}
+        {% assign opening = story.media | first %}
+        {% include case-figure.liquid figure=opening lead=true %}
       {% endif %}
-      <div
-        class="case-example-grid"
-        {% if story.media_ratio %}
-          style="--case-media-ratio: {{ story.media_ratio }}"
-        {% endif %}
-      >
-        {% for figure in story.media -%}
-          {%- include case-figure.liquid figure=figure -%}
-        {%- endfor %}
-      </div>
     </section>
+    <p class="case-pitch">{{ story.pitch }}</p>
+    <nav class="case-jumps" aria-label="On this page"><a href="#results">Results</a><a href="#method">Method</a><a href="#slides">Slides</a></nav>
     <section class="case-section case-evidence" id="results" aria-labelledby="results-heading">
       <div class="case-section-heading">
         <h2 id="results-heading">Results</h2>
@@ -115,6 +139,20 @@ layout: project-showcase
       {% endif %}
       {% if story.caveat %}
         <p class="case-context">{{ story.caveat }}</p>
+      {% endif %}
+      {% assign sample_offset = 1 %}
+      {% if story.edit_panels %}{% assign sample_offset = 0 %}{% endif %}
+      {% if story.media.size > sample_offset %}
+        <div
+          class="case-example-grid case-other-figures"
+          {% if story.media_ratio %}
+            style="--case-media-ratio: {{ story.media_ratio }}"
+          {% endif %}
+        >
+          {% for figure in story.media offset: sample_offset %}
+            {% include case-figure.liquid figure=figure %}
+          {% endfor %}
+        </div>
       {% endif %}
     </section>
     <section class="case-section" id="method">

@@ -28,27 +28,59 @@
   const dialog = document.querySelector("[data-figure-dialog]");
   const dialogImage = document.querySelector("[data-dialog-image]");
   const dialogCaption = document.querySelector("[data-dialog-caption]");
-  let lastExpandButton;
+  let lastExpandedLink;
   document.querySelector("[data-close-figure]")?.addEventListener("click", () => dialog.close());
-  dialog?.addEventListener("close", () => lastExpandButton?.focus());
+  dialog?.addEventListener("close", () => lastExpandedLink?.focus());
   dialog?.addEventListener("click", (event) => {
     if (event.target === dialog) {
       const rect = dialog.getBoundingClientRect();
       if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
     }
   });
-  document.querySelectorAll("[data-expand-figure]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const figure = button.closest(".case-demo-panel") || button.closest("[data-case-figure]");
-      const image = figure?.querySelector("[data-case-image]");
-      if (!dialog || !dialogImage || !image) return;
-      dialogImage.src = image.dataset.fullSrc || image.currentSrc || image.src;
+  document.querySelectorAll("[data-expand-figure]").forEach((link) => {
+    if (typeof dialog?.showModal !== "function" || !dialogImage || !dialogCaption) return;
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const image = link.querySelector("[data-case-image]");
+      if (!image) return;
+      const figure = link.closest("figure");
+      dialogImage.src = link.href;
       dialogImage.alt = image.alt;
-      dialogCaption.textContent = figure.querySelector("figcaption")?.textContent || image.alt;
-      lastExpandButton = button;
+      dialogCaption.textContent = figure?.querySelector("figcaption")?.textContent.trim() || image.alt;
+      lastExpandedLink = link;
       dialog.showModal();
+      event.preventDefault();
     });
   });
+
+  document.querySelectorAll("[data-table-scroll]").forEach((viewport, index) => {
+    const hint = viewport.parentElement.querySelector("[data-table-hint]");
+    const table = viewport.querySelector("table");
+    if (!hint || !table) return;
+    hint.id = "case-table-hint-" + index;
+
+    function updateScrollHint() {
+      const maxScroll = viewport.scrollWidth - viewport.clientWidth;
+      const moreColumns = maxScroll - viewport.scrollLeft > 1;
+      hint.hidden = !moreColumns;
+      if (moreColumns) viewport.setAttribute("aria-describedby", hint.id);
+      else viewport.removeAttribute("aria-describedby");
+      if (maxScroll > 1) viewport.setAttribute("tabindex", "0");
+      else viewport.removeAttribute("tabindex");
+    }
+
+    updateScrollHint();
+    viewport.addEventListener("scroll", updateScrollHint, { passive: true });
+    if (window.ResizeObserver) {
+      const observer = new ResizeObserver(updateScrollHint);
+      observer.observe(viewport);
+      observer.observe(table);
+    } else {
+      window.addEventListener("resize", updateScrollHint);
+    }
+  });
+
   const crowd = document.querySelector("[data-crowd-explorer]");
   if (crowd) {
     const data = { 1: ["74.59", "210 ms"], 2: ["71.94", "430 ms"], 4: ["68.95", "770 ms"], 8: ["66.97", "1,360 ms"] };

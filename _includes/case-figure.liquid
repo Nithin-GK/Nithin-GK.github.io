@@ -1,6 +1,21 @@
 {% assign figure = include.figure %}
-<figure class="case-figure{% if figure.featured %} case-figure-featured{% endif %}{% if figure.wide %} case-figure-wide{% endif %}" data-case-figure>
-  <h3>{{ figure.label }}</h3>
+{% assign loading = 'lazy' %}
+{% if include.lead %}{% assign loading = 'eager' %}{% endif %}
+{% capture zoom_icon %}
+  <span class="case-zoom-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" focusable="false">
+      <circle cx="10" cy="10" r="6.5"></circle>
+      <path d="m15 15 5 5 M7 10h6 M10 7v6"></path>
+    </svg>
+  </span>
+{% endcapture %}
+<figure
+  class="case-figure{% if include.lead %} case-figure-lead{% endif %}{% if figure.featured %} case-figure-featured{% endif %}{% if figure.wide %} case-figure-wide{% endif %}"
+  data-case-figure
+>
+  {% unless include.lead %}
+    <h3>{{ figure.label }}</h3>
+  {% endunless %}
   {% if figure.comparison %}
     <div class="case-comparison-pair" style="--case-media-ratio: {{ figure.comparison.aspect_ratio | default: '1' }}">
       <div class="case-demo-panel">
@@ -8,14 +23,14 @@
           <img
             src="{{ figure.comparison.edited.src | relative_url }}"
             alt="{{ figure.comparison.edited.alt | escape }}"
-            loading="lazy"
+            loading="{{ loading }}"
             decoding="async"
           >
           <div class="case-comparison-before" style="clip-path: inset(0 50% 0 0)">
             <img
               src="{{ figure.comparison.original.src | relative_url }}"
               alt="{{ figure.comparison.original.alt | escape }}"
-              loading="lazy"
+              loading="{{ loading }}"
               decoding="async"
             >
           </div>
@@ -34,16 +49,21 @@
         <p class="case-comparison-hint">Drag to compare</p>
       </div>
       <figure class="case-demo-panel">
-        <button class="case-image-button" type="button" data-expand-figure aria-label="Expand {{ figure.comparison.condition.label | escape }}">
+        <a
+          class="case-image-button"
+          href="{{ figure.comparison.condition.src | relative_url }}"
+          data-expand-figure
+          aria-label="Enlarge image: {{ figure.comparison.condition.label | escape }}"
+        >
           <img
             src="{{ figure.comparison.condition.src | relative_url }}"
-            data-full-src="{{ figure.comparison.condition.src | relative_url }}"
             alt="{{ figure.comparison.condition.alt | escape }}"
             data-case-image
-            loading="lazy"
+            loading="{{ loading }}"
             decoding="async"
           >
-        </button>
+          {{ zoom_icon }}
+        </a>
         <figcaption>{{ figure.comparison.condition.label }}</figcaption>
       </figure>
     </div>
@@ -51,16 +71,16 @@
     <div class="case-demo-panels">
       {% for panel in figure.panels %}
         <figure class="case-demo-panel">
-          <button class="case-image-button" type="button" data-expand-figure aria-label="Expand {{ panel.alt | escape }}">
+          <a class="case-image-button" href="{{ panel.src | relative_url }}" data-expand-figure aria-label="Enlarge image: {{ panel.alt | escape }}">
             <img
               src="{{ panel.src | relative_url }}"
-              data-full-src="{{ panel.src | relative_url }}"
               alt="{{ panel.alt | escape }}"
               data-case-image
-              loading="lazy"
+              loading="{{ loading }}"
               decoding="async"
             >
-          </button>
+            {{ zoom_icon }}
+          </a>
           <figcaption>
             {% if panel.prompt -%}
               <q>{{ panel.prompt }}</q>
@@ -85,17 +105,17 @@
           {%- endfor %}
         </div>
       {% endif %}
-      <button class="case-image-button" type="button" data-expand-figure aria-label="Expand {{ figure.label | escape }}">
+      <a class="case-image-button" href="{{ figure.src | relative_url }}" data-expand-figure aria-label="Enlarge image: {{ figure.label | escape }}">
         <img
           src="{{ figure.preview | default: figure.src | relative_url }}"
-          data-full-src="{{ figure.src | relative_url }}"
           alt="{{ figure.alt | escape }}"
           data-case-image
-          loading="lazy"
+          loading="{{ loading }}"
           decoding="async"
         >
-        <span class="case-expand" aria-hidden="true">Expand figure ↗</span>
-      </button>
+
+        {{ zoom_icon }}
+      </a>
     </div>
   {% endif %}
   {% if figure.caption %}

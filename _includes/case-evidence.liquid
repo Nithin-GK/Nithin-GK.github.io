@@ -1,10 +1,11 @@
 {% assign evidence = include.evidence %}
+{% assign table_label = evidence.title | default: include.label %}
 <div class="case-evidence-block">
   {% if evidence.title %}
     <h3>{{ evidence.title }}</h3>
   {% endif %}
-  <div class="case-table-scroll" tabindex="0" role="region" aria-label="{{ evidence.title | default: include.label | escape }}">
-    <table class="case-results-table">
+  <div class="case-table-scroll" data-table-scroll tabindex="0" role="region" aria-label="{{ table_label | escape }}">
+    <table class="case-results-table" aria-label="{{ table_label | escape }}">
       <thead>
         <tr>
           {% for heading in evidence.headers %}
@@ -27,6 +28,11 @@
       </tbody>
     </table>
   </div>
-  <p class="case-evidence-source">{{ evidence.source }}</p>
-  <p class="case-evidence-note">{{ evidence.note }}</p>
+  <p class="case-table-hint" data-table-hint hidden>Scroll for more columns <span aria-hidden="true">→</span></p>
+  {% if evidence.source %}
+    <p class="case-evidence-source">{{ evidence.source }}</p>
+  {% endif %}
+  {% if evidence.note %}
+    <p class="case-evidence-note">{{ evidence.note }}</p>
+  {% endif %}
 </div>

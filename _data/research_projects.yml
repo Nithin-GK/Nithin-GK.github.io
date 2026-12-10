@@ -1,6 +1,7 @@
 {
   "novel-view-synthesis":
     {
+      "bib_key": "nair2025scaling",
       "title": "Scaling novel view synthesis (S-NVS)",
       "venue": "ICCV",
       "year": 2025,
@@ -41,6 +42,7 @@
     },
   "gendeg":
     {
+      "bib_key": "rajagopalan2025gendeg",
       "title": "GenDeg",
       "venue": "CVPR",
       "year": 2025,
@@ -84,6 +86,7 @@
     },
   "scale-wise-var":
     {
+      "bib_key": "kumar2025scale",
       "title": "Scale-Wise VAR",
       "venue": "Accepted to WACV",
       "year": 2027,
@@ -119,6 +122,7 @@
     },
   "steered-diffusion":
     {
+      "bib_key": "Nair_2023_ICCV",
       "title": "Steered Diffusion",
       "venue": "ICCV",
       "year": 2023,
@@ -164,6 +168,7 @@
     },
   "unite-and-conquer":
     {
+      "bib_key": "nair2023unite",
       "title": "Unite and Conquer",
       "venue": "CVPR",
       "year": 2023,
@@ -208,6 +213,7 @@
     },
   "maxfusion":
     {
+      "bib_key": "nair2025maxfusion",
       "title": "MaxFusion",
       "venue": "ECCV",
       "year": 2024,
@@ -248,6 +254,7 @@
     },
   "briar":
     {
+      "bib_key": "nair2025improved",
       "title": "Unconstrained face recognition",
       "venue": "FG",
       "year": 2025,
@@ -284,6 +291,7 @@
     },
   "petalface":
     {
+      "bib_key": "narayan2025petalface",
       "title": "PETALface",
       "venue": "WACV Oral",
       "year": 2025,
@@ -327,6 +335,7 @@
     },
   "crowddiff":
     {
+      "bib_key": "ranasinghe2024diffuse",
       "title": "CrowdDiff",
       "venue": "CVPR",
       "year": 2024,

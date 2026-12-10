@@ -2,6 +2,12 @@
   "novel-view-synthesis":
     {
       "headline": "Large-scale 3D training with synthetic data.",
+      "video":
+        {
+          "src": "/assets/video/s-nvs-plant.mp4",
+          "poster": "/assets/img/showcase/s-nvs-plant.webp",
+          "caption": "The red-bordered photographs are the two input views. The video shows the model’s reconstruction as the camera moves around the plant and table.",
+        },
       "pitch": "From two photos, our model predicts what a scene looks like from a new camera angle. To expand the training set, we used a diffusion model to generate extra views from individual photographs.",
       "theme": "Training at scale",
       "metric": "+1.64 dB",
