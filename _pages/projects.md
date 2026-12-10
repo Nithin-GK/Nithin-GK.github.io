@@ -22,36 +22,36 @@ internships:
     summary: I developed Steered Diffusion to guide a pretrained image generator as it runs. We used it for six tasks, including filling in missing regions and colorizing photos.
     alt: Inpainting and semantic-map inputs beside images generated with Steered Diffusion.
 papers:
+  - key: unite-and-conquer
+    summary: I designed a sampler that combines independently trained diffusion models. One can supply the subject, such as a teddy bear, while another places it on a beach.
+    image: /assets/img/publication_preview/home/unite-and-conquer.webp
+    alt: A terrier, teddy bear, and tree frog generated in a flower field and on a beach.
+  - key: steered-diffusion
+    summary: I developed a way to steer a diffusion model during generation. The same model can fill in missing pixels, sharpen a low-resolution image or follow a map of facial features.
+    alt: Missing image regions and face segmentation maps alongside their generated images.
+  - key: maxfusion
+    summary: I developed MaxFusion to combine spatial controls from pretrained models. A skeleton can set a person’s pose while a depth map sets the shape of the surrounding scene.
+    alt: Spatial controls and generated portraits of a robot.
   - key: novel-view-synthesis
     summary: A single photo can supply a training example for 3D reconstruction. Generated views are the inputs, and the original photo gives the model a real target.
     image: /assets/img/publication_preview/home/novel-view-synthesis.webp
     alt: Two photographs of a vintage car and a view predicted from a third camera position.
-  - key: gendeg
-    summary: Synthetic examples of blur, haze, and other degradations helped five restoration architectures handle unfamiliar image damage.
-    alt: A hazy building, two restoration outputs, and the clear reference image.
-  - key: unite-and-conquer
-    summary: A class label picks the subject and text sets the scene. Two diffusion models can satisfy both conditions even when they learned from different datasets.
-    image: /assets/img/publication_preview/home/unite-and-conquer.webp
-    alt: A terrier, teddy bear, and tree frog generated in a flower field and on a beach.
-  - key: steered-diffusion
-    summary: A task-specific signal guides each denoising step, letting one pretrained image generator fill missing regions, increase resolution, or follow a semantic map.
-    alt: Missing image regions and face segmentation maps alongside their generated images.
-  - key: maxfusion
-    summary: MaxFusion combines pretrained controls for pose, depth, or layout so one image can follow several spatial instructions without retraining.
-    alt: Spatial controls and generated portraits of a robot.
   - key: scale-wise-var
     summary: A link between autoregressive image generation and discrete diffusion lets a model revise each scale of an image before predicting the next.
     alt: Images from a scale-wise autoregressive generator and its refinement method.
+  - key: briar
+    title: Long-range face recognition on BRIAR
+    summary: A face photographed at long range can occupy only a few pixels. We adapted a pretrained transformer to recognize faces under those conditions.
+    alt: Examples of face images and feature distributions for long-range recognition.
+  - key: gendeg
+    summary: Synthetic examples of blur, haze, and other degradations helped five restoration architectures handle unfamiliar image damage.
+    alt: A hazy building, two restoration outputs, and the clear reference image.
   - key: crowddiff
     summary: Several predicted density maps give the model more chances to spot people it misses on its first count.
     alt: A crowd photograph with its reference density map and predicted maps.
   - key: petalface
     summary: Small, quality-dependent adapters help a face recognition model match low-resolution faces while keeping its pretrained backbone frozen.
     alt: High- and low-resolution face examples from the PETALface paper.
-  - key: briar
-    title: Long-range face recognition on BRIAR
-    summary: A face photographed at long range can occupy only a few pixels. We adapted a pretrained transformer to recognize faces under those conditions.
-    alt: Examples of face images and feature distributions for long-range recognition.
 ---
 
 <div class="project-index">

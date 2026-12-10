@@ -535,7 +535,7 @@
           {
             "label": "Parts and materials",
             "src": "/assets/img/showcase/nvidia-patent-fig3.webp",
-            "caption": "Figure 3 from our published patent application follows a furniture mesh from part segmentation to material labels.",
+            "caption": "The colors show how the system groups a piece of furniture into parts before assigning a material to each part.",
             "alt": "A furniture mesh, its parts grouped into clusters, and the material assigned to each region.",
             "featured": true,
           },
@@ -564,7 +564,6 @@
           {
             "body": "A part can look different from opposite sides of an object. We rendered the mesh from several angles and mapped the image regions back onto its surface. Grouping those regions in 3D let us assign a consistent part label and estimate the material for each part.",
           },
-          { "body": "I am a co-inventor on the published U.S. patent application for this work, US 2026/0038283 A1." },
         ],
       "method_figures":
         [

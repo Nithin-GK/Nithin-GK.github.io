@@ -33,85 +33,48 @@
     {
       "name": "Apple",
       "position": "Research Engineer",
-      "startDate": "2025-06-01",
-      "summary": "Designed an auto-improvement pipeline to improve the performance of long-horizon agents on human interaction understanding tasks.",
-      "highlights": [
-        "Owned agent development infrastructure, integrating simulation and evaluation workflows.",
-        "Defined evaluation protocols and scoring rubrics to assess the quality and behavior of multimodal agents and guide model improvements."
-      ]
+      "startDate": "2025-06-01"
     },
     {
       "name": "Google Beam (Hosts: Jungyeon Park, Srinivas Kaza)",
       "position": "Research Intern",
       "startDate": "2024-12-01",
       "endDate": "2025-03-01",
-      "summary": "Designed a novel transformer architecture for scaling novel view synthesis using diffusion-generated views (ICCV 2025; patent application filed).",
-      "highlights": [
-        "Achieved state-of-the-art novel view synthesis on Re10K, ACID, and DL3DV, and improved cross-dataset generalization using synthetic training data."
-      ]
+      "summary": "Designed a transformer that predicts a new view of a scene from two photographs (ICCV 2025).",
+      "highlights": ["Trained the model with diffusion-generated views to improve reconstruction of unfamiliar scenes."]
     },
     {
       "name": "Deep Imagination Research, NVIDIA (Mentors: J.P. Lewis, Ming-Yu Liu)",
       "position": "Research Intern",
       "startDate": "2024-04-01",
       "endDate": "2024-12-01",
-      "summary": "",
-      "highlights": [
-        "Built a zero-shot pipeline to segment 3D mesh parts and estimate materials and physical properties using multi-view foundation-model features and multimodal reasoning (U.S. Patent Application 19/024,394)."
-      ]
+      "summary": "Built a system that identifies the parts of a 3D mesh and estimates each part’s material and physical properties.",
+      "highlights": []
     },
     {
       "name": "Adobe Inc (Mentor: Yuqian Zhou)",
       "position": "Research Intern",
       "startDate": "2023-05-01",
       "endDate": "2023-08-01",
-      "summary": "Developed Control2Control for training-free image editing from sketches, poses, and layouts.",
-      "highlights": ["Designed a novel attention transfer method for identity-preserving editing using human-drawn control signals."]
+      "summary": "Developed Control2Control to edit an image with a sketch, pose, or layout. The editor estimates what to redraw and reuses features from the original scene elsewhere.",
+      "highlights": []
     },
     {
       "name": "Mitsubishi Electric Research Labs (Mentors: Tim Marks, Anoop Cherian)",
       "position": "Research Intern",
       "startDate": "2022-05-01",
       "endDate": "2022-08-01",
-      "summary": "Developed Steered Diffusion, an energy-based approach for zero-shot conditioning of diffusion models through inference-time guidance (ICCV 2023).",
+      "summary": "Developed Steered Diffusion to guide a pretrained image generator as it runs. The same model handled six tasks, including colorization, inpainting, and super-resolution (ICCV 2023).",
       "highlights": []
     }
   ],
   "publications": [
     {
-      "name": "Scale-Wise VAR is Secretly Discrete Diffusion",
-      "publisher": "IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), accepted",
-      "releaseDate": "2027",
-      "url": "https://arxiv.org/abs/2509.22636",
-      "summary": "Amandeep Kumar*, Nithin Gopalakrishnan Nair*, Vishal M. Patel. * Equal contribution."
-    },
-    {
-      "name": "Scaling Transformer-Based Novel View Synthesis Models with Token Disentanglement and Synthetic Data",
-      "publisher": "IEEE/CVF International Conference on Computer Vision (ICCV)",
-      "releaseDate": "2025",
-      "url": "https://scaling3dnvs.github.io/",
-      "summary": "Nithin Gopalakrishnan Nair*, Srinivas Kaza*, Xuan Luo, Vishal M. Patel, Stephen Lombardi, Jungyeon Park. * Equal contribution."
-    },
-    {
-      "name": "GenDeg: Diffusion-Based Degradation Synthesis for Generalizable All-in-One Image Restoration",
+      "name": "Unite and Conquer: Plug&Play Multi-Modal Synthesis Using Diffusion Models",
       "publisher": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
-      "releaseDate": "2025",
-      "url": "https://sudraj2002.github.io/gendegpage/",
-      "summary": "Sudarshan Rajagopalan, Nithin Gopalakrishnan Nair, Jay N. Paranjape, Vishal M. Patel."
-    },
-    {
-      "name": "MaxFusion: Plug&Play Multi-Modal Generation in Text-to-Image Diffusion Models",
-      "publisher": "European Conference on Computer Vision (ECCV)",
-      "releaseDate": "2024",
-      "url": "https://arxiv.org/abs/2404.09977",
-      "summary": "Nithin Gopalakrishnan Nair, Jeya Maria Jose Valanarasu, Vishal M. Patel."
-    },
-    {
-      "name": "CrowdDiff: Multi-hypothesis Crowd Density Estimation using Diffusion Models",
-      "publisher": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
-      "releaseDate": "2024",
-      "url": "https://openaccess.thecvf.com/content/CVPR2024/html/Ranasinghe_CrowdDiff_Multi-hypothesis_Crowd_Density_Estimation_using_Diffusion_Models_CVPR_2024_paper.html",
-      "summary": "Yasiru Ranasinghe, Nithin Gopalakrishnan Nair, Wele Gedara Chaminda Bandara, Vishal M. Patel."
+      "releaseDate": "2023",
+      "url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Nair_Unite_and_Conquer_Plug__Play_Multi-Modal_Synthesis_Using_Diffusion_CVPR_2023_paper.pdf",
+      "summary": "Nithin Gopalakrishnan Nair, Wele Gedara Chaminda Bandara, Vishal M. Patel."
     },
     {
       "name": "Steered Diffusion: A Generalized Framework for Plug-and-Play Conditional Image Synthesis",
@@ -121,11 +84,32 @@
       "summary": "Nithin Gopalakrishnan Nair, Anoop Cherian, Suhas Lohit, Ye Wang, Toshiaki Koike-Akino, Vishal M. Patel, Tim K. Marks."
     },
     {
-      "name": "Unite and Conquer: Plug&Play Multi-Modal Synthesis Using Diffusion Models",
+      "name": "MaxFusion: Plug&Play Multi-Modal Generation in Text-to-Image Diffusion Models",
+      "publisher": "European Conference on Computer Vision (ECCV)",
+      "releaseDate": "2024",
+      "url": "https://arxiv.org/abs/2404.09977",
+      "summary": "Nithin Gopalakrishnan Nair, Jeya Maria Jose Valanarasu, Vishal M. Patel."
+    },
+    {
+      "name": "Scaling Transformer-Based Novel View Synthesis Models with Token Disentanglement and Synthetic Data",
+      "publisher": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+      "releaseDate": "2025",
+      "url": "https://scaling3dnvs.github.io/",
+      "summary": "Nithin Gopalakrishnan Nair*, Srinivas Kaza*, Xuan Luo, Vishal M. Patel, Stephen Lombardi, Jungyeon Park. * Equal contribution."
+    },
+    {
+      "name": "Scale-Wise VAR is Secretly Discrete Diffusion",
+      "publisher": "IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), accepted",
+      "releaseDate": "2027",
+      "url": "https://arxiv.org/abs/2509.22636",
+      "summary": "Amandeep Kumar*, Nithin Gopalakrishnan Nair*, Vishal M. Patel. * Equal contribution."
+    },
+    {
+      "name": "GenDeg: Diffusion-Based Degradation Synthesis for Generalizable All-in-One Image Restoration",
       "publisher": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
-      "releaseDate": "2023",
-      "url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Nair_Unite_and_Conquer_Plug__Play_Multi-Modal_Synthesis_Using_Diffusion_CVPR_2023_paper.pdf",
-      "summary": "Nithin Gopalakrishnan Nair, Wele Gedara Chaminda Bandara, Vishal M. Patel."
+      "releaseDate": "2025",
+      "url": "https://sudraj2002.github.io/gendegpage/",
+      "summary": "Sudarshan Rajagopalan, Nithin Gopalakrishnan Nair, Jay N. Paranjape, Vishal M. Patel."
     },
     {
       "name": "PETALface: Parameter Efficient Transfer Learning for Low-Resolution Face Recognition",
@@ -133,6 +117,13 @@
       "releaseDate": "2025",
       "url": "https://arxiv.org/abs/2412.07771",
       "summary": "Kartik Narayan, Nithin Gopalakrishnan Nair, Jennifer Xu, Rama Chellappa, Vishal M. Patel."
+    },
+    {
+      "name": "CrowdDiff: Multi-hypothesis Crowd Density Estimation using Diffusion Models",
+      "publisher": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "releaseDate": "2024",
+      "url": "https://openaccess.thecvf.com/content/CVPR2024/html/Ranasinghe_CrowdDiff_Multi-hypothesis_Crowd_Density_Estimation_using_Diffusion_Models_CVPR_2024_paper.html",
+      "summary": "Yasiru Ranasinghe, Nithin Gopalakrishnan Nair, Wele Gedara Chaminda Bandara, Vishal M. Patel."
     }
   ],
   "education": [

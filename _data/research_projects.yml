@@ -436,7 +436,6 @@
         [
           "The SmartTagger research draft reports ABO-500 mass-estimation ADE of 9.752 versus 10.846 for NeRF2Physics, ALDE of 1.285 versus 1.489, and MnRE of 0.365 versus 0.300 (Table 1). ADE and ALDE are lower-is-better; MnRE is higher-is-better.",
           "APE increases from 0.790 to 0.834, so the draft does not improve every mass-estimation metric. The accompanying Omniverse examples are qualitative part-segmentation results from a separate dataset. Material labels and physical properties are estimates.",
-          "Co-inventor on U.S. Patent Application 19/024,394, filed January 16, 2025 and published as US20260038283A1 on February 5, 2026. The benchmark numbers above come from the research draft, not the patent record.",
         ],
       "contributions":
         [
