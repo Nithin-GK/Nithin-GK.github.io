@@ -78,7 +78,7 @@
   "gendeg":
     {
       "headline": "Synthetic training data for image restoration.",
-      "pitch": "A hazy photograph rarely comes with a clear view of the same moment. GenDeg starts with a clear photo and adds haze or other damage, giving an image restoration model both sides of the training pair.",
+      "pitch": "GenDeg adds haze, blur, or other degradations to a clean photo, creating paired training data for image restoration.",
       "theme": "Training at scale",
       "metric": "550K+",
       "metric_label": "synthetic image pairs",
@@ -146,7 +146,7 @@
   "unite-and-conquer":
     {
       "headline": "Compose models, modalities and datasets.",
-      "pitch": "Unite and Conquer lets a sketch determine the shape of a portrait while a text prompt specifies details such as hair color. The two controls can come from models trained on different images.",
+      "pitch": "Unite and Conquer combines independently trained diffusion models. A sketch can set the shape of a portrait while text specifies the hair color.",
       "theme": "Control and composition",
       "metric": "87.0%",
       "metric_label": "class accuracy",
@@ -394,7 +394,7 @@
   "maxfusion":
     {
       "headline": "Generate images with multiple visual controls.",
-      "pitch": "A person’s pose can come from a skeleton, and the shape of the scene can come from a depth map. MaxFusion lets a diffusion model use both controls in the same image without retraining.",
+      "pitch": "MaxFusion combines spatial controls without retraining. A skeleton can guide a person’s pose while a depth map guides the surrounding scene.",
       "theme": "Control and composition",
       "metric": "46.72",
       "metric_label": "FID with pose + segmentation",
@@ -452,7 +452,7 @@
   "scale-wise-var":
     {
       "headline": "Connect visual autoregression and diffusion.",
-      "pitch": "Visual autoregressive models build an image one resolution at a time. We linked that process to discrete diffusion and used the connection to let the model revise uncertain parts of an image as it draws.",
+      "pitch": "We linked scale-wise autoregressive generation to discrete diffusion, letting an image model revise uncertain regions at each resolution.",
       "theme": "Training at scale",
       "metric": "20.2%",
       "metric_label": "lower MiniImageNet FID",
@@ -521,7 +521,7 @@
   "nvidia-mesh-properties":
     {
       "headline": "Understand the parts and materials of 3D objects.",
-      "pitch": "During my NVIDIA internship, I worked on identifying the parts of a 3D mesh and estimating what each part is made of. That turns a geometric model into an asset with material and physical properties.",
+      "pitch": "At NVIDIA, I built SmartTagger to identify parts of a 3D mesh and estimate their materials and physical properties.",
       "theme": "3D and visual understanding",
       "metric": "9.752",
       "metric_label": "mass-estimation ADE",
@@ -536,7 +536,7 @@
             "label": "Parts and materials",
             "src": "/assets/img/showcase/nvidia-mesh-properties-1.webp",
             "preview": "/assets/img/showcase/nvidia-mesh-properties-1-preview.webp",
-            "caption": "On the left, each color marks a different part of an object. On the right, colors show the predicted materials. The dresser’s cabinet is labeled wood and its handles are labeled metal.",
+            "caption": "Colors show mesh parts on the left and predicted materials on the right. The model labels the dresser as wood and its handles as metal.",
             "alt": "Figure 1 from SmartTagger. Color-coded parts of four objects appear on the left. On the right, a dresser and a barstool are paired with material maps and their color keys.",
             "featured": true,
           },

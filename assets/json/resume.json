@@ -40,15 +40,15 @@
       "position": "Research Intern",
       "startDate": "2024-12-01",
       "endDate": "2025-03-01",
-      "summary": "Designed a transformer that predicts a new view of a scene from two photographs (ICCV 2025). Google filed a U.S. patent application for the method.",
-      "highlights": ["Trained the model with diffusion-generated views to improve reconstruction of unfamiliar scenes."]
+      "summary": "Designed a transformer for novel view synthesis from two photos (ICCV 2025). Google filed a U.S. patent application.",
+      "highlights": ["Adding diffusion-generated training views improved reconstruction of unfamiliar scenes."]
     },
     {
       "name": "Deep Imagination Research, NVIDIA (Mentors: J.P. Lewis, Ming-Yu Liu)",
       "position": "Research Intern",
       "startDate": "2024-04-01",
       "endDate": "2024-12-01",
-      "summary": "Built a system that identifies the parts of a 3D mesh and estimates each part’s material and physical properties. NVIDIA filed a U.S. patent application for the system.",
+      "summary": "Built SmartTagger to identify 3D mesh parts and estimate their materials and physical properties. NVIDIA filed a U.S. patent application.",
       "highlights": []
     },
     {
@@ -56,7 +56,7 @@
       "position": "Research Intern",
       "startDate": "2023-05-01",
       "endDate": "2023-08-01",
-      "summary": "Developed Control2Control to edit an image with a sketch, pose, or layout. The editor estimates what to redraw and reuses features from the original scene elsewhere.",
+      "summary": "Developed Control2Control, a diffusion editor that uses a sketch, pose, or layout to change part of an image while preserving the scene.",
       "highlights": []
     },
     {
@@ -64,7 +64,7 @@
       "position": "Research Intern",
       "startDate": "2022-05-01",
       "endDate": "2022-08-01",
-      "summary": "Developed Steered Diffusion to guide a pretrained image generator as it runs. The same model handled six tasks, including colorization, inpainting, and super-resolution (ICCV 2023).",
+      "summary": "Developed Steered Diffusion (ICCV 2023), using one pretrained generator for six tasks, including inpainting, colorization, and super-resolution.",
       "highlights": []
     }
   ],
