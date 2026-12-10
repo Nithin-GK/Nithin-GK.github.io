@@ -18,7 +18,7 @@ ninja.data = [{
           },
         },{id: "nav-projects",
           title: "Projects",
-          description: "Generative vision, large-scale training and multimodal intelligence.",
+          description: "Research internships and papers on synthetic training data, 3D vision, image generation, and visual recognition.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/projects/";
