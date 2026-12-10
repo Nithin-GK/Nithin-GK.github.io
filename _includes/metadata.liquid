@@ -55,7 +55,7 @@
   <!-- OpenGraph -->
   <meta property="og:site_name" content="{{ title }}">
   <meta property="og:type" content="{% if is_blog_post %}article{% else %}website{% endif %}">
-  <meta property="og:title" content="{% if page.title %}{{ title }} | {{ page.title }}{% else %}{{ title }}{% endif %}">
+  <meta property="og:title" content="{% if page.title and page.url != '/' %}{{ title }} | {{ page.title }}{% else %}{{ title }}{% endif %}">
   <meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url | remove_first: 'index.html' }}">
   <meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
   {% if page.og_image or site.og_image %}
@@ -65,7 +65,7 @@
 
   <!-- Twitter card -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="{% if page.title %}{{ page.title }}{% else %}{{ title }}{% endif %}">
+  <meta name="twitter:title" content="{% if page.title and page.url != '/' %}{{ page.title }}{% else %}{{ title }}{% endif %}">
   <meta name="twitter:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
   {% if page.og_image or site.og_image %}
     <meta name="twitter:image" content="{% if page.og_image %}{{ page.og_image }}{% else %}{{ site.og_image }}{% endif %}">
@@ -74,6 +74,32 @@
     <meta name="twitter:site" content="@{{ site.x_username }}">
     <meta name="twitter:creator" content="@{{ site.x_username }}">
   {% endif %}
+{% endif %}
+
+{% if page.url == '/' and page.layout == 'about' %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": {{ '/#person' | absolute_url | jsonify }},
+      "name": {{ site.title | jsonify }},
+      "url": {{ '/' | absolute_url | jsonify }},
+      "image": {{ page.profile.image | prepend: '/assets/img/' | absolute_url | jsonify }},
+      "description": {{ page.description | default: site.description | strip | jsonify }},
+      "jobTitle": "Research Engineer",
+      "worksFor": { "@type": "Organization", "name": "Apple" },
+      "alumniOf": [
+        { "@type": "CollegeOrUniversity", "name": "Johns Hopkins University" },
+        { "@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Madras" }
+      ],
+      "knowsAbout": ["Generative models", "Multimodal learning", "Diffusion models", "Synthetic data", "3D vision"],
+      "sameAs": [
+        {{ 'https://scholar.google.com/citations?user=' | append: site.data.socials.scholar_userid | jsonify }},
+        {{ 'https://github.com/' | append: site.data.socials.github_username | jsonify }},
+        {{ 'https://www.linkedin.com/in/' | append: site.data.socials.linkedin_username | append: '/' | jsonify }}
+      ]
+    }
+  </script>
 {% endif %}
 
 {% if site.serve_schema_org %}
