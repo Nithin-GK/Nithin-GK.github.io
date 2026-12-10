@@ -162,7 +162,9 @@ layout: project-showcase
       {% if story.method_details %}
         {% for detail in story.method_details %}
           <div class="case-method-detail">
-            <h3>{{ detail.title }}</h3>
+            {% if detail.title %}
+              <h3>{{ detail.title }}</h3>
+            {% endif %}
             <p>{{ detail.body }}</p>
           </div>
         {% endfor %}
@@ -185,18 +187,23 @@ layout: project-showcase
       {% endif %}
       {% if project.definition and story.method_details == null or project.attention_transfer_equations %}
         <div class="case-technical">
-          <h3>{{ project.definition_title }}</h3>
-          <p>{{ project.definition }}</p>
           {% if project.attention_transfer_equations %}
-            <div class="case-equations">
-              <p role="math" aria-label="Target keys inside the mask, source keys outside it">
-                K̂<sub>t</sub> = M ⊙ K<sub>t</sub> + (1 − M) ⊙ K<sub>s</sub>
-              </p>
-              <p role="math" aria-label="Target values inside the mask, source values outside it">
-                V̂<sub>t</sub> = M ⊙ V<sub>t</sub> + (1 − M) ⊙ V<sub>s</sub>
-              </p>
-            </div>
-            <p>{{ project.definition_mask }}</p>
+            <details>
+              <summary>Attention equations</summary>
+              <p>{{ project.definition }}</p>
+              <div class="case-equations">
+                <p role="math" aria-label="Target keys inside the mask, source keys outside it">
+                  K̂<sub>t</sub> = M ⊙ K<sub>t</sub> + (1 − M) ⊙ K<sub>s</sub>
+                </p>
+                <p role="math" aria-label="Target values inside the mask, source values outside it">
+                  V̂<sub>t</sub> = M ⊙ V<sub>t</sub> + (1 − M) ⊙ V<sub>s</sub>
+                </p>
+              </div>
+              <p>{{ project.definition_mask }}</p>
+            </details>
+          {% else %}
+            <h3>{{ project.definition_title }}</h3>
+            <p>{{ project.definition }}</p>
           {% endif -%}
           {%- if project.definition_context %}
             <p>{{ project.definition_context }}</p>

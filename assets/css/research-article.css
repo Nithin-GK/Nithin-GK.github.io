@@ -240,7 +240,7 @@
   width: min(100%, var(--article-copy));
   margin-inline: auto;
 }
-.research-article :is(.case-method-detail p, .case-method-steps p, .case-technical > p, .case-evidence-intro, .case-readable) {
+.research-article :is(.case-method-detail p, .case-method-steps p, .case-technical p, .case-evidence-intro, .case-readable) {
   color: var(--article-body);
   font-size: 1.04rem;
   line-height: 1.65;
@@ -255,6 +255,15 @@
   font-weight: 600;
   letter-spacing: -0.015em;
   margin-bottom: 0.45rem;
+}
+.research-article .case-technical summary {
+  width: fit-content;
+  color: var(--article-ink);
+  cursor: pointer;
+  font-weight: 600;
+}
+.research-article .case-technical details[open] summary {
+  margin-bottom: 0.6rem;
 }
 .research-article .case-method-figures {
   gap: 1.75rem;

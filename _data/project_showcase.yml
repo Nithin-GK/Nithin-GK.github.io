@@ -8,12 +8,12 @@
           "poster": "/assets/img/showcase/s-nvs-plant.webp",
           "caption": "The red-bordered photographs are the two input views. The video shows the model’s reconstruction as the camera moves around the plant and table.",
         },
-      "pitch": "From two photos, our model predicts what a scene looks like from a new camera angle. To expand the training set, we used a diffusion model to generate extra views from individual photographs.",
+      "pitch": "From two photographs, our transformer predicts how a scene would look from a different camera position.",
       "theme": "Training at scale",
       "metric": "+1.64 dB",
       "metric_label": "PSNR on DL3DV",
       "context": "Tok-D 21.55 vs LVSM 19.91 dB. Real-data training, 256 × 256 evaluation.",
-      "caveat": "Adding generated views to the training set gave our model a small gain in PSNR on two unfamiliar datasets, ACID and DL3DV. The same augmentation lowered LVSM’s scores on both.",
+      "caveat": "Adding diffusion-generated views during training also helped our model reconstruct unfamiliar scenes. The same training data reduced LVSM’s accuracy.",
       "role": "Co-first author",
       "problem": "Large 3D models need many views of many scenes. Generating those views can expand the training data, but the generated images often contain visual errors that the model can learn to repeat.",
       "idea": "Give the input views and output queries separate representations. This helps the transformer use generated training views while reducing the errors that pass into its reconstructed scene.",
@@ -46,16 +46,14 @@
         },
       "outcome": "Learn from generated views",
       "outcome_detail": "Diffusion-generated images provide more training examples. Token disentanglement helps the model learn from them while reducing the visual errors that carry into the reconstructed scene.",
-      "evidence_intro": "With real training images alone, our transformer reconstructed new views more accurately than LVSM on all three benchmarks.",
+      "evidence_intro": "With both models trained on real photos, our transformer reconstructed new views more accurately than LVSM on all three benchmarks.",
       "method_details":
         [
           {
-            "title": "Training from a single photograph",
-            "body": "We start with a photo and use CAT3D to generate other views of the same scene. The transformer takes two generated views as input and learns to reconstruct the original photo. That gives it a real image to learn from, even when the generated views contain mistakes.",
+            "body": "We wanted to train on more scenes than we could photograph from multiple angles. Starting with one real photo, we used CAT3D, a diffusion model, to generate two other views. The transformer then had to recover the original photo from those views. Even when the generated images contained mistakes, the model had a real photograph as its training target.",
           },
           {
-            "title": "Inside the transformer",
-            "body": "The input photos show what the cameras saw. The target camera pose tells the model where to look next. We designed the Tok-D transformer block to treat these two kinds of information differently at each layer.",
+            "body": "Our Tok-D transformer block treats two kinds of information differently. One set of tokens represents patches of the input images. The other specifies the camera rays for the new view. Keeping those roles distinct helps the model learn from an imperfect input image and still produce a clean reconstruction.",
           },
         ],
       "method_figures":
@@ -80,7 +78,7 @@
   "gendeg":
     {
       "headline": "Synthetic training data for image restoration.",
-      "pitch": "A diffusion model creates degraded versions of clean images, giving restoration models more varied examples to learn from.",
+      "pitch": "A hazy photograph rarely comes with a clear view of the same moment. GenDeg starts with a clear photo and adds haze or other damage, giving an image restoration model both sides of the training pair.",
       "theme": "Training at scale",
       "metric": "550K+",
       "metric_label": "synthetic image pairs",
@@ -124,16 +122,14 @@
         },
       "outcome": "Broader restoration training",
       "outcome_detail": "Generate paired training images with different types and strengths of degradation, then use them to help restoration models handle unfamiliar conditions.",
-      "evidence_intro": "Training the same Swin restoration model on GenDS improved both image-quality scores on unseen haze, low-light and snow datasets.",
+      "evidence_intro": "Training on GenDS improved restoration across five model architectures. For the Swin model below, both image-quality measures improved on haze, low light and snow.",
       "method_details":
         [
           {
-            "title": "Generating the training pairs",
-            "body": "GenDeg takes a clean photograph, a text prompt and a target degradation strength. It generated more than 550,000 image pairs covering haze, rain, snow, motion blur, low light and raindrops. Each clean photograph serves as the target for restoration.",
+            "body": "GenDeg takes a clean photo, the effect we want to add and its strength. For example, it can add a light haze or a heavy one to the same street scene. We check that the layout still matches the original and that the generated effect has the requested strength. The original photo then supplies the answer the restoration model learns to recover.",
           },
           {
-            "title": "From synthesis to restoration",
-            "body": "Structure correction reduces distortions in the generated images. An intensity filter selects pairs by degradation strength. These pairs and existing training data make up GenDS, a dataset of over 750,000 samples.",
+            "body": "We generated more than 550,000 pairs covering haze, rain, snow, motion blur, low light and raindrops. Together with previously available pairs, they form GenDS, a restoration dataset of more than 750,000 examples.",
           },
         ],
       "method_figures":
@@ -150,7 +146,7 @@
   "unite-and-conquer":
     {
       "headline": "Compose models, modalities and datasets.",
-      "pitch": "A sketch sets the outline of a face. A text prompt sets its hair color. Unite and Conquer brings those controls together even when the models learned them on different images.",
+      "pitch": "Unite and Conquer lets a sketch determine the shape of a portrait while a text prompt specifies details such as hair color. The two controls can come from models trained on different images.",
       "theme": "Control and composition",
       "metric": "87.0%",
       "metric_label": "class accuracy",
@@ -281,7 +277,7 @@
         },
       "outcome": "Compose separately learned conditions",
       "outcome_detail": "Use compatible conditional models across datasets and input representations, without jointly training every modality combination.",
-      "evidence_intro": "Across 500 generated scenes, an ImageNet classifier recognized the requested subject 87% of the time. Unite and Conquer received the class label and a text prompt. GLIDE and CompGen received text alone.",
+      "evidence_intro": "An ImageNet classifier recognized the requested subject in 87% of 500 generated scenes. Our sampler had access to both the class label and a prompt. The comparison methods used text alone.",
       "method_figures":
         [
           {
@@ -295,21 +291,12 @@
       "method_details":
         [
           {
-            "title": "Combining two models",
-            "body": "For scenes, an ImageNet model supplies the subject and a text model supplies the setting. At each denoising step, the sampler blends their predictions for the same image.",
+            "body": "To put a teddy bear on a beach, we use one diffusion model that knows the object class and another that can generate the setting from text. Both see the same noisy image. At each denoising step, our sampler combines their predictions and lets us adjust how much each condition influences the image.",
           },
           {
-            "title": "Two ways to train",
-            "body": "The sampler can combine independently trained models. A single model can also learn one condition per batch and combine those conditions at inference. Neither route requires images labeled with every condition.",
+            "body": "This also works when labels come from different datasets. For portraits, we learned hair regions from CelebA-HQ and skin regions from FFHQ, then used both in one image. We could combine independently trained models or train one model on a different condition in each batch. Neither approach requires every image to carry every label.",
           },
-          {
-            "title": "Learning across datasets",
-            "body": "The face experiments used hair labels from CelebA-HQ and skin labels from FFHQ, with 27,000 training images from each. At test time, the sampler could follow both kinds of labels in one portrait.",
-          },
-          {
-            "title": "Compatible models",
-            "body": "The models must predict outputs with matching dimensions and channels. The sampling rule below assumes a shared variance schedule.",
-          },
+          { "body": "The sampling rule assumes that the models predict the same image dimensions and channels and use a shared noise schedule." },
         ],
       "composition_equations": true,
       "additional_evidence":
@@ -331,7 +318,7 @@
   "steered-diffusion":
     {
       "headline": "Control diffusion models at inference time.",
-      "pitch": "Guide a pretrained image generator to restore images or follow new conditions, without training a separate generator for each task.",
+      "pitch": "We used the same pretrained diffusion generator for six tasks, including restoring missing pixels, colorizing photos and generating faces that follow a semantic map.",
       "theme": "Control and composition",
       "metric": "+5.48 dB",
       "metric_label": "8× super-resolution PSNR",
@@ -377,12 +364,21 @@
               ["Colorization", "FID (lower)", "ILVR", "67.66", "49.72"],
               ["Thin-mask inpainting", "FID (lower)", "RePaint", "43.35", "30.85"],
             ],
-          "source": "ICCV 2023, Steered Diffusion, Tables 2–5",
+          "source": "ICCV 2023, Steered Diffusion, Tables 2–5. The super-resolution comparison used 300 CelebA images.",
           "note": "PSNR measures agreement with the reference image. FID compares the distribution of generated images with real ones.",
         },
       "outcome": "One generator, several tasks",
       "outcome_detail": "Use the same guidance framework for super-resolution, colorization, inpainting and conditional generation.",
-      "evidence_intro": "For 8× face super-resolution on 300 CelebA images, Steered Diffusion reached 26.02 dB PSNR compared with 20.54 dB for ILVR. Its reconstructions were closer to the original high-resolution faces.",
+      "evidence_intro": "When enlarging low-resolution faces by 8×, Steered Diffusion reconstructed images closer to the original photographs than ILVR did.",
+      "method_details":
+        [
+          {
+            "body": "Consider a face with a requested outline for the hair and eyes. As the diffusion model generates the face, a pretrained face parser estimates those regions in its current prediction. We measure the mismatch with the requested outline and use its gradient to guide the next denoising step.",
+          },
+          {
+            "body": "Changing what we measure gives the generator a different task. For super-resolution, we can shrink its prediction and compare it with the low-resolution input. The generator’s weights stay fixed while the guidance changes.",
+          },
+        ],
       "method_figures":
         [
           {
@@ -398,7 +394,7 @@
   "maxfusion":
     {
       "headline": "Generate images with multiple visual controls.",
-      "pitch": "MaxFusion lets a diffusion model follow several visual instructions at once, such as a person’s pose and the outline of a scene. It combines pretrained image controllers without retraining them.",
+      "pitch": "A person’s pose can come from a skeleton, and the shape of the scene can come from a depth map. MaxFusion lets a diffusion model use both controls in the same image without retraining.",
       "theme": "Control and composition",
       "metric": "46.72",
       "metric_label": "FID with pose + segmentation",
@@ -429,21 +425,16 @@
         {
           "headers": ["Method", "Pose + segmentation FID", "Pose + depth FID"],
           "rows": [["T2I-Adapter", "55.61", "51.47"], ["ControlNet", "63.46", "48.18"], ["MaxFusion", "46.72", "47.37"]],
-          "source": "ECCV 2024, MaxFusion, Table 1",
+          "source": "ECCV 2024, MaxFusion, Table 1. Evaluation used 2,000 COCO images and 50 sampling steps.",
           "note": "Lower FID means the generated images more closely matched the distribution of reference images.",
         },
       "outcome": "Use several controls together",
       "outcome_detail": "Combine pretrained controllers during generation, without training a new model for every combination of conditions.",
-      "evidence_intro": "On 2,000 COCO images, MaxFusion had the lowest FID of the three methods for both pose with segmentation and pose with depth. Each image was generated in 50 sampling steps.",
+      "evidence_intro": "For both pose with segmentation and pose with depth, MaxFusion’s generated images matched the distribution of real images more closely than those from either comparison method, as measured by FID.",
       "method_details":
         [
           {
-            "title": "Where the controls agree",
-            "body": "An edge map can describe an object’s silhouette while a depth map describes its shape. MaxFusion compares the controllers’ features at each image location and averages them when they agree.",
-          },
-          {
-            "title": "Where the controls conflict",
-            "body": "When the features disagree, MaxFusion selects the one with greater relative variation across its feature channels. This lets different controllers guide different parts of the same image.",
+            "body": "We found that the variation across a controller’s feature channels indicates where its input has the most influence. MaxFusion uses this to combine controllers locally. Where their features point in similar directions, it averages them. Where they disagree, it selects the features with the greater relative variation. That lets a pose guide one part of an image while depth or edges guide another.",
           },
         ],
       "method_figures":
@@ -461,12 +452,11 @@
   "scale-wise-var":
     {
       "headline": "Connect visual autoregression and diffusion.",
-      "pitch": "Visual autoregressive models build an image at successively finer scales. SRDD connects this process to discrete diffusion and revisits uncertain image tokens before moving to the next scale.",
+      "pitch": "Visual autoregressive models build an image one resolution at a time. We linked that process to discrete diffusion and used the connection to let the model revise uncertain parts of an image as it draws.",
       "theme": "Training at scale",
       "metric": "20.2%",
       "metric_label": "lower MiniImageNet FID",
       "context": "VAR: 21.01. SRDD: 16.76. Matching 200-epoch training study.",
-      "caveat": "MiniImageNet and SUN used class labels. The face datasets FFHQ and AFHQ used unconditional generation.",
       "role": "Co-first author",
       "problem": "Scale-wise autoregressive generation attends to a history of earlier scales. That history can introduce redundancy, while diffusion methods offer useful ways to refine an imperfect prediction.",
       "idea": "Apply a Markovian attention mask that conditions each scale on its immediate predecessor. The resulting discrete-diffusion interpretation motivates resampling and refinement.",
@@ -503,21 +493,19 @@
               ["FFHQ", "Unconditional", "19.23", "17.37"],
               ["AFHQ", "Unconditional", "14.74", "13.14"],
             ],
-          "source": "Scale-Wise VAR, arXiv preprint 2025, Table 1",
+          "source": "Scale-Wise VAR, Table 1. Both models trained for 200 epochs.",
           "note": "Lower FID means the generated images more closely matched the distribution of real images.",
         },
       "outcome": "Refine generated images",
       "outcome_detail": "Use the connection to bring diffusion-style refinement and reconstruction tools into a visual autoregressive model.",
-      "evidence_intro": "SRDD produced the lower FID on all four datasets after 200 training epochs. Its largest relative reduction was on MiniImageNet, where FID fell from 21.01 to 16.76.",
+      "evidence_intro": "SRDD improved FID over the original visual autoregressive model on all four datasets. The largest gain was on MiniImageNet, where FID fell from 21.01 to 16.76.",
       "method_details":
         [
           {
-            "title": "Predicting the next scale",
-            "body": "An ordinary visual autoregressive transformer uses all previous scales to predict a finer grid of image tokens. Restricting attention to the immediately preceding scale makes the generation process equivalent to discrete diffusion.",
+            "body": "A visual autoregressive transformer usually looks at every coarser grid of image tokens before it draws a finer one. We showed that when it looks only at the previous grid, its generation process can be expressed as discrete diffusion.",
           },
           {
-            "title": "Revising uncertain tokens",
-            "body": "SRDD identifies tokens the model assigned a low probability and samples them again at the same resolution. More confident predictions stay in place to guide the revision.",
+            "body": "That link suggested a way to correct early mistakes. At each resolution, SRDD keeps the tokens the model predicted confidently and resamples the uncertain ones. The revised grid then guides the next, finer prediction.",
           },
         ],
       "method_figures":
@@ -533,7 +521,7 @@
   "nvidia-mesh-properties":
     {
       "headline": "Understand the parts and materials of 3D objects.",
-      "pitch": "This 3D vision system identifies the parts of a mesh and estimates what each part is made of. It combines views of the same object so the material labels line up on its surface.",
+      "pitch": "During my NVIDIA internship, I worked on identifying the parts of a 3D mesh and estimating what each part is made of. That turns a geometric model into an asset with material and physical properties.",
       "theme": "3D and visual understanding",
       "metric": "9.752",
       "metric_label": "mass-estimation ADE",
@@ -565,22 +553,18 @@
         {
           "headers": ["Metric", "NeRF2Physics", "SmartTagger"],
           "rows": [["ADE", "10.846", "9.752"], ["ALDE", "1.489", "1.285"], ["APE", "0.790", "0.834"], ["MnRE", "0.300", "0.365"]],
-          "source": "NVIDIA research draft, SmartTagger, Table 1",
+          "source": "NVIDIA SmartTagger research draft, Table 1. Mass estimation on ABO-500.",
           "note": "Lower values are better for ADE, ALDE and APE. Higher values are better for MnRE.",
         },
       "outcome": "Add meaning to 3D geometry",
       "outcome_detail": "Connect a mesh with estimated part names, materials and physical properties that go beyond its shape and appearance.",
-      "evidence_intro": "The SmartTagger research draft compared object-mass estimates with NeRF2Physics on ABO-500.",
+      "evidence_intro": "We tested whether the part and material estimates could help predict an object’s mass. The table compares those predictions with NeRF2Physics.",
       "method_details":
         [
           {
-            "title": "From images to a labeled mesh",
-            "body": "The system renders the object from several angles and matches regions in those images to points on the mesh. It groups points that belong to the same part and assigns likely materials to each group.",
+            "body": "A part can look different from opposite sides of an object. We rendered the mesh from several angles and mapped the image regions back onto its surface. Grouping those regions in 3D let us assign a consistent part label and estimate the material for each part.",
           },
-          {
-            "title": "Patent application",
-            "body": "I am a co-inventor on U.S. patent application US20260038283A1, “System and Method of Semantic Segmentation and Material Identification of 3D Objects,” published February 5, 2026.",
-          },
+          { "body": "I am a co-inventor on the published U.S. patent application for this work, US 2026/0038283 A1." },
         ],
       "method_figures":
         [
@@ -597,12 +581,12 @@
   "control2control":
     {
       "headline": "Edit images while keeping the scene consistent.",
-      "pitch": "Control2Control is a training-free diffusion editor. Draw glasses on a corgi, move a cup across a table or change a person’s pose, and the model estimates which part of the image to edit.",
+      "pitch": "With Control2Control, you can sketch glasses onto a corgi or move a cup by dragging a box. The editor works out which parts of the image need to change.",
       "theme": "Control and composition",
       "metric": "No retraining",
       "metric_label": "for the spatial editing pipeline",
       "context": "Qualitative sketch, pose and layout examples from the Adobe research draft.",
-      "caveat": "Large moves can change the subject’s appearance. If the estimated mask includes part of the background, that region can change too.",
+      "caveat": "When an object moves a long way, the model can lose details of its appearance.",
       "role": "Research intern",
       "problem": "Changing an object’s shape or position can inadvertently regenerate the rest of the image. Spatial controls need to support the requested edit while retaining content elsewhere.",
       "idea": "Estimate the changed region from source/target attention features. Transfer target keys and values inside the mask and source keys and values outside it while denoising.",
@@ -678,16 +662,14 @@
             "alt": "Edited generated corgi wearing sunglasses, with the surrounding road scene largely preserved.",
           },
         ],
-      "edit_caption": "The sketch places the glasses and the prompt specifies sunglasses. The editor estimates its own mask.",
+      "edit_caption": "The sketch sets the shape of the glasses. The text prompt specifies sunglasses.",
       "method_details":
         [
           {
-            "title": "Compare the original and edited controls",
-            "body": "Two passes use the same pretrained models. One follows the original spatial control and the other follows the revised sketch, pose or layout.",
+            "body": "When you move a cup, its reflection may need to move with it. Drawing a box around the cup tells the editor where to put it, but leaves that detail up to the model. We run the diffusion model with the original layout and the revised one, then compare its attention patterns as the two images take shape. The strongest differences give us a mask of the area to redraw.",
           },
           {
-            "title": "Find the edit region",
-            "body": "The editor compares self-attention features from the two passes over several denoising steps. It filters their differences and turns the strongest changes into a mask.",
+            "body": "We call the next step revitalized attention transfer. Inside the mask, the model follows the edited layout. Outside it, the model reuses features from the original scene. This lets the cup move while the grain of the wooden table stays recognizable.",
           },
         ],
       "method_figures":
@@ -696,11 +678,11 @@
             "label": "Attention-transfer diagram",
             "src": "/assets/img/showcase/control2control-attention-complete.webp",
             "preview": "/assets/img/showcase/control2control-attention-complete-preview.webp",
-            "caption": "Revitalized attention transfer keeps features from the source outside the estimated edit region.",
+            "caption": "The mask controls which features pass from the original image to the edit.",
             "alt": "The target branch keeps its own queries. A spatial mask selects target keys and values inside the edit and source keys and values elsewhere.",
           },
         ],
-      "qualitative_result": "In the examples above, the edited corgi wears sunglasses on the same stretch of road, the cup moves to the right on the table, and the person changes pose in the café.",
+      "qualitative_result": "The same editor handles sketches, object positions and body poses using pretrained models. In the café scene, changing the pose redraws the person while preserving the furniture behind them.",
       "media_ratio": "728 / 240",
       "hero_image": "/assets/img/showcase/control2control-edited.webp",
       "comparison_slider": true,
@@ -708,7 +690,7 @@
   "briar":
     {
       "headline": "Face recognition in unconstrained conditions.",
-      "pitch": "A face photographed from a distance may occupy only a few pixels. This work adapts a face-recognition transformer trained on clear images to that setting.",
+      "pitch": "At long range, a face may occupy only a few pixels. We studied how to match those images to clear reference photographs in the IARPA BRIAR program.",
       "theme": "3D and visual understanding",
       "metric": "70.84%",
       "metric_label": "BRIAR TAR at FAR 0.1%",
@@ -742,12 +724,7 @@
       "method_details":
         [
           {
-            "title": "Adapting to distant faces",
-            "body": "The transformer first learns on large collections of aligned faces. To adapt to low-resolution images, training updates the classification head first, then fine-tunes the full model.",
-          },
-          {
-            "title": "Keeping the whole head in view",
-            "body": "Before resizing the image, the crop expands from 112 × 112 to 180 × 180 pixels around the aligned face. That preserves details such as head shape and ears that a tighter crop can lose.",
+            "body": "We started with a transformer pretrained on large collections of aligned face photos. To adapt it to low-resolution images, we trained the final classification layer first, then fine-tuned the whole network. We also widened the crop around each face before resizing it. That kept the shape of the head and ears visible when finer facial details were hard to see.",
           },
         ],
       "method_figures":
@@ -771,7 +748,7 @@
   "petalface":
     {
       "headline": "Adapt face models with lightweight training.",
-      "pitch": "PETALface adapts a face-recognition model to low-resolution images by training just 0.48% of its parameters. Two small adapters adjust to the quality of each face.",
+      "pitch": "A recognition system may see the same person in a sharp reference portrait and a blurry, distant image. PETALface adapts to that difference while training just 0.48% of the model’s parameters.",
       "theme": "3D and visual understanding",
       "metric": "0.48%",
       "metric_label": "of parameters trained",
@@ -801,16 +778,11 @@
         },
       "outcome": "Adapt a small part of the model",
       "outcome_detail": "Keep the pretrained backbone frozen and adjust two lightweight adapters according to the quality of each face image.",
-      "evidence_intro": "On BRIAR, PETALface accepted 55.35% of genuine matches at a 0.1% false-accept rate. The original pretrained model accepted 45.93% at that operating point.",
+      "evidence_intro": "At the same false-accept rate, PETALface recognized more genuine matches on BRIAR than the original pretrained model.",
       "method_details":
         [
           {
-            "title": "Two adapters, one recognition model",
-            "body": "PETALface adds two low-rank adapters to the attention layers of a pretrained transformer and keeps the backbone frozen. One adapter specializes in clearer faces and the other in lower-quality faces.",
-          },
-          {
-            "title": "Matching a distant face to a clear photograph",
-            "body": "An image-quality estimator weights the two adapters for each face. The same recognition system can then compare a distant or blurry image with a high-quality reference photograph.",
+            "body": "We kept the pretrained face-recognition transformer fixed and added two small sets of trainable weights to its attention layers. An image-quality estimator sets their relative weights for each photo. A clear portrait and a blurry face can then take different paths through the same model and still produce features that can be compared.",
           },
         ],
       "method_figures":
@@ -827,7 +799,7 @@
   "crowddiff":
     {
       "headline": "Improve crowd counting with multiple predictions.",
-      "pitch": "CrowdDiff counts people in dense photographs by sampling several crowd maps from a diffusion model. It combines the head locations across predictions so that a person missed in one map can still be counted.",
+      "pitch": "In a dense crowd, a single prediction can miss people standing shoulder to shoulder. CrowdDiff combines several predictions of where heads appear before it counts them.",
       "theme": "3D and visual understanding",
       "metric": "66.97",
       "metric_label": "UCF-QNRF counting MAE",
@@ -875,12 +847,7 @@
       "method_details":
         [
           {
-            "title": "Locating people in a dense crowd",
-            "body": "During training, each annotated head becomes a narrow peak on a density map. The diffusion model learns to generate maps with peaks that stay distinct even when people stand close together.",
-          },
-          {
-            "title": "Combining several predictions",
-            "body": "Each sample suggests a slightly different set of head locations. CrowdDiff merges new detections and rejects nearby duplicates, then counts the remaining heads.",
+            "body": "Each annotated head marks a narrow peak on a training map, which keeps nearby people distinguishable. Given a crowd photo, our diffusion model samples several possible maps. Each can pick up a head the others missed. We merge the predicted locations, remove nearby duplicates and count the people in the combined map.",
           },
         ],
       "method_figures":
