@@ -8,9 +8,10 @@ kumar2025scale:
 nair2025scaling:
   project: novel-view-synthesis
   poster: /assets/img/publication_preview/home/novel-view-synthesis.webp
-  width: 1182
-  height: 617
-  alt: The Tok-D transformer uses a style embedding to modulate source and target tokens before self-attention.
+  full: /assets/img/publication_preview/home/s-nvs-comparison.webp
+  width: 736
+  height: 310
+  alt: Two photos of a vintage car and the reconstructed view from a third camera position.
 rajagopalan2025gendeg:
   project: gendeg
   poster: /assets/img/publication_preview/home/gendeg.webp
@@ -38,6 +39,7 @@ Nair_2023_ICCV:
 nair2023unite:
   project: unite-and-conquer
   poster: /assets/img/publication_preview/home/unite-and-conquer.webp
-  width: 325
-  height: 203
-  alt: A face sketch and a brown-hair prompt guide two diffusion predictions to generate a portrait.
+  full: /assets/img/showcase/unite-class-text-complete.webp
+  width: 892
+  height: 565
+  alt: A Tibetan terrier, a teddy bear, and a tree frog generated in two settings, a yellow flower field and a beach.

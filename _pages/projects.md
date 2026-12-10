@@ -13,7 +13,7 @@ navigation_group: projects
     <h1>Projects</h1>
     <p class="showcase-hero-lede">Selected work on large-scale training, generative models and multimodal learning.</p>
     <div class="showcase-hero-media" aria-label="Selected projects">
-      <a href="{{ '/projects/novel-view-synthesis/' | relative_url }}"><div><img src="{{ site.data.project_showcase['novel-view-synthesis'].image | relative_url }}" alt="A Tok-D scene reconstruction from the Google project." fetchpriority="high"></div><span>Google: Novel view synthesis</span></a>
+      <a href="{{ '/projects/novel-view-synthesis/' | relative_url }}"><div><img src="{{ site.data.project_showcase['novel-view-synthesis'].image | relative_url }}" alt="A new camera view reconstructed from two photographs." fetchpriority="high"></div><span>Google: Scaling novel view synthesis</span></a>
       <a href="{{ '/projects/control2control/' | relative_url }}"><div><img src="{{ site.data.project_showcase.control2control.hero_image | relative_url }}" alt="The edited corgi wearing sunglasses from the Control2Control research draft."></div><span>Adobe: Control2Control</span></a>
       <a href="{{ '/projects/nvidia-mesh-properties/' | relative_url }}"><div><img src="{{ site.data.project_showcase['nvidia-mesh-properties'].hero_image | relative_url }}" alt="Estimated materials for 3D furniture from the NVIDIA research draft."></div><span>NVIDIA: 3D asset understanding</span></a>
     </div>
