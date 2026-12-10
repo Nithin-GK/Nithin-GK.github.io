@@ -27,7 +27,10 @@
   color: #182735 !important;
 }
 .showcase-body #navbar .navbar-brand {
-  font: 500 clamp(1.05rem, 2vw, 1.3rem)/1.25 "STIX Two Text", Georgia, serif !important;
+  font:
+    500 clamp(1.05rem, 2vw, 1.3rem) / 1.25 "STIX Two Text",
+    Georgia,
+    serif !important;
   letter-spacing: -0.035em;
 }
 .showcase-body #navbar .active .nav-link {

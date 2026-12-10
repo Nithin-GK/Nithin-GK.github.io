@@ -13,7 +13,9 @@
 
     function show(position, announce = true) {
       index = Math.max(0, Math.min(slides.length - 1, position));
-      slides.forEach((slide, i) => { slide.hidden = i !== index; });
+      slides.forEach((slide, i) => {
+        slide.hidden = i !== index;
+      });
       count.textContent = `${index + 1} / ${slides.length}`;
       if (announce) status.textContent = `Slide ${index + 1} of ${slides.length}. ${slides[index].querySelector("h3").textContent}`;
       if ((index === 0 && document.activeElement === prev) || (index === slides.length - 1 && document.activeElement === next)) {
@@ -57,7 +59,9 @@
         show(index + (dx < 0 ? 1 : -1));
       }
     });
-    stage.addEventListener("pointercancel", () => { swipe = undefined; });
+    stage.addEventListener("pointercancel", () => {
+      swipe = undefined;
+    });
     stage.addEventListener("click", (event) => {
       if (suppressTap && event.detail > 0) event.preventDefault();
       suppressTap = false;

@@ -17,8 +17,20 @@
         </header>
         {% if slide.figure %}
           <figure class="research-slide-figure">
-            <a href="{{ slide.figure | relative_url }}" target="_blank" rel="noopener" aria-label="View full-size figure for {{ slide.title | escape }}">
-              <img src="{{ slide.figure | relative_url }}" alt="{{ slide.alt | escape }}" width="{{ slide.width }}" height="{{ slide.height }}" loading="lazy" decoding="async">
+            <a
+              href="{{ slide.figure | relative_url }}"
+              target="_blank"
+              rel="noopener"
+              aria-label="View full-size figure for {{ slide.title | escape }}"
+            >
+              <img
+                src="{{ slide.figure | relative_url }}"
+                alt="{{ slide.alt | escape }}"
+                width="{{ slide.width }}"
+                height="{{ slide.height }}"
+                loading="lazy"
+                decoding="async"
+              >
             </a>
           </figure>
         {% else %}

@@ -4,7 +4,14 @@ layout: default
 <article class="research-home">
   <header class="research-intro">
     {% if page.profile.image %}
-      <img class="intro-portrait" src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}" width="500" height="422" alt="Nithin Gopalakrishnan Nair" fetchpriority="high">
+      <img
+        class="intro-portrait"
+        src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}"
+        width="500"
+        height="422"
+        alt="Nithin Gopalakrishnan Nair"
+        fetchpriority="high"
+      >
     {% endif %}
     <h1 class="intro-heading">{{ site.title }}</h1>
     <div class="intro-bio">{{ content }}</div>

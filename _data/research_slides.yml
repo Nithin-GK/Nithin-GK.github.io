@@ -95,7 +95,12 @@ scale-wise-var-2:
   title: "What the attention mask changes"
   takeaway: "Restricting attention to the previous scale makes the connection to discrete diffusion explicit."
   original: "/assets/slides/scale-wise-var-2.webp"
-  table: {"headers": ["Attention mask", "Information available at the next scale"], "rows": [["Standard VAR", "All previously generated scales"], ["Markovian VAR", "Only the immediately preceding scale"]], "source": "Scale-Wise VAR, 2025 preprint. The equivalence depends on this choice of mask."}
+  table:
+    {
+      "headers": ["Attention mask", "Information available at the next scale"],
+      "rows": [["Standard VAR", "All previously generated scales"], ["Markovian VAR", "Only the immediately preceding scale"]],
+      "source": "Scale-Wise VAR, 2025 preprint. The equivalence depends on this choice of mask.",
+    }
 
 scale-wise-var-3:
   title: "Refining an initial prediction"
@@ -284,7 +289,13 @@ briar-5:
   title: "Recognition across five benchmarks"
   takeaway: "The FG 2025 study evaluates three types of imagery. Comparisons depend on the pretraining data, architecture and evaluation protocol."
   original: "/assets/slides/briar-5.webp"
-  table: {"headers": ["Benchmark", "Evaluation"], "rows": [["BRIAR and TinyFace", "Low-resolution recognition"], ["IJB-S", "Surveillance imagery"], ["IJB-B and IJB-C", "Mixed-quality verification"]], "source": "FG 2025. The study reports state-of-the-art results across these benchmarks."}
+  table:
+    {
+      "headers": ["Benchmark", "Evaluation"],
+      "rows":
+        [["BRIAR and TinyFace", "Low-resolution recognition"], ["IJB-S", "Surveillance imagery"], ["IJB-B and IJB-C", "Mixed-quality verification"]],
+      "source": "FG 2025. The study reports state-of-the-art results across these benchmarks.",
+    }
 
 petalface-1:
   title: "Adapting face recognition with fewer parameters"
@@ -317,7 +328,12 @@ petalface-4:
   title: "Rank-1 recognition on TinyFace"
   takeaway: "With ArcFace, Swin-B and WebFace4M, PETALface reaches 75.72% Rank-1 accuracy, compared with 75.64% for LoRA."
   original: "/assets/slides/petalface-4.webp"
-  table: {"headers": ["Adaptation", "Rank-1 accuracy"], "rows": [["Pretrained", "73.31%"], ["Full fine-tuning", "71.11%"], ["LoRA", "75.64%"], ["PETALface", "75.72%"]], "source": "WACV 2025, Table 1. Higher accuracy is better."}
+  table:
+    {
+      "headers": ["Adaptation", "Rank-1 accuracy"],
+      "rows": [["Pretrained", "73.31%"], ["Full fine-tuning", "71.11%"], ["LoRA", "75.64%"], ["PETALface", "75.72%"]],
+      "source": "WACV 2025, Table 1. Higher accuracy is better.",
+    }
 
 petalface-5:
   title: "Verification on BRIAR"
