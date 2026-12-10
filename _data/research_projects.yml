@@ -299,6 +299,10 @@
         ],
       "links":
         [
+          {
+            "label": "Paper",
+            "url": "https://openaccess.thecvf.com/content/WACV2025/papers/Narayan_PETALface_Parameter_Efficient_Transfer_Learning_for_Low-Resolution_Face_Recognition_WACV_2025_paper.pdf",
+          },
           { "label": "Project site", "url": "https://kartik-3004.github.io/PETALface/" },
           { "label": "Code", "url": "https://github.com/kartik-3004/PETALface" },
         ],
@@ -402,7 +406,7 @@
       "title": "Physical-property assignment to 3D meshes",
       "company": "NVIDIA",
       "role": "Research Intern",
-      "period": "2024",
+      "period": "Apr – Dec 2024",
       "venue": "Published patent application",
       "year": 2026,
       "description": "Combine foundation-model features and multimodal reasoning to segment 3D assets into meaningful parts and identify their materials.",

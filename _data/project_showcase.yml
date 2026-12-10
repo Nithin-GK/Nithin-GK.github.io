@@ -392,12 +392,12 @@
   "maxfusion":
     {
       "headline": "Generate images with multiple visual controls.",
-      "pitch": "Combine controls such as pose, depth and scene layout so they can guide the same image, even when parts of the controls disagree.",
+      "pitch": "MaxFusion lets a diffusion model follow several visual instructions at once, such as a person’s pose and the outline of a scene. It combines pretrained image controllers without retraining them.",
       "theme": "Control and composition",
       "metric": "46.72",
       "metric_label": "FID with pose + segmentation",
       "context": "T2I-Adapter: 55.61. ControlNet: 63.46. Constructed COCO evaluation, 2,000 images.",
-      "caveat": "Lower FID does not imply better adherence on every conditioning metric. Pose-plus-depth MSE-D is worse than ControlNet in the reported comparison.",
+      "caveat": "Following the depth map was a separate test. With pose and depth together, ControlNet matched depth more closely than MaxFusion.",
       "role": "First author",
       "problem": "Several spatial controls can describe different parts of a scene, or disagree at the same location. Naively combining controllers can discard important details or weaken one condition.",
       "idea": "Use spatial feature variance as a signal of conditioning intensity. Fuse aligned intermediate features so pretrained controllers can contribute where they carry useful information.",
@@ -424,19 +424,30 @@
           "headers": ["Method", "Pose + segmentation FID", "Pose + depth FID"],
           "rows": [["T2I-Adapter", "55.61", "51.47"], ["ControlNet", "63.46", "48.18"], ["MaxFusion", "46.72", "47.37"]],
           "source": "ECCV 2024, MaxFusion, Table 1",
-          "note": "Lower FID indicates improved image quality in these comparisons.",
+          "note": "Lower FID means the generated images more closely matched the distribution of reference images.",
         },
       "outcome": "Use several controls together",
       "outcome_detail": "Combine pretrained controllers during generation, without training a new model for every combination of conditions.",
-      "evidence_intro": "This comparison uses 2,000 constructed COCO images and 50 sampling steps, with conflicting pose and scene controls. Lower FID indicates better image quality. Adherence to each control is evaluated separately, with mixed results.",
+      "evidence_intro": "On 2,000 COCO images, MaxFusion had the lowest FID of the three methods for both pose with segmentation and pose with depth. Each image was generated in 50 sampling steps.",
+      "method_details":
+        [
+          {
+            "title": "Where the controls agree",
+            "body": "An edge map can describe an object’s silhouette while a depth map describes its shape. MaxFusion compares the controllers’ features at each image location and averages them when they agree.",
+          },
+          {
+            "title": "Where the controls conflict",
+            "body": "When the features disagree, MaxFusion selects the one with greater relative variation across its feature channels. This lets different controllers guide different parts of the same image.",
+          },
+        ],
       "method_figures":
         [
           {
             "label": "Feature fusion",
             "src": "/assets/img/showcase/maxfusion-3.webp",
             "preview": "/assets/img/showcase/maxfusion-3-preview.webp",
-            "caption": "Aligned features are merged and unmerged between pretrained task models during denoising.",
-            "alt": "The full framework shows how aligned features are merged and unmerged between pretrained task models during denoising.",
+            "caption": "Each controller contributes features at the same stage of denoising. MaxFusion combines them before the image generator takes its next step.",
+            "alt": "Two pretrained controllers feed matching feature layers into the fusion module, which sends the combined features to the image generator.",
           },
         ],
       "media_ratio": "676 / 264",
@@ -444,12 +455,12 @@
   "scale-wise-var":
     {
       "headline": "Connect visual autoregression and diffusion.",
-      "pitch": "Show how a particular scale-by-scale image generator can behave like a diffusion model, allowing it to refine its predictions.",
+      "pitch": "Visual autoregressive models build an image at successively finer scales. SRDD connects this process to discrete diffusion and revisits uncertain image tokens before moving to the next scale.",
       "theme": "Training at scale",
       "metric": "20.2%",
       "metric_label": "lower MiniImageNet FID",
       "context": "VAR: 21.01. SRDD: 16.76. Matching 200-epoch training study.",
-      "caveat": "The equivalence requires a Markovian attention mask. These results are from the 2025 preprint, and MiniImageNet is a reduced benchmark.",
+      "caveat": "MiniImageNet and SUN used class labels. The face datasets FFHQ and AFHQ used unconditional generation.",
       "role": "Co-first author",
       "problem": "Scale-wise autoregressive generation attends to a history of earlier scales. That history can introduce redundancy, while diffusion methods offer useful ways to refine an imperfect prediction.",
       "idea": "Apply a Markovian attention mask that conditions each scale on its immediate predecessor. The resulting discrete-diffusion interpretation motivates resampling and refinement.",
@@ -458,21 +469,21 @@
           {
             "label": "Generated images",
             "src": "/assets/img/showcase/scale-wise-var-1.webp",
-            "alt": "Published VAR and SRDD image-generation comparison.",
-            "caption": "Published VAR and SRDD image-generation comparison.",
+            "alt": "Generated samples from the original VAR model and from SRDD, arranged side by side.",
+            "caption": "Samples from VAR and SRDD on the same image-generation tasks.",
             "featured": true,
           },
           {
             "label": "Outpainting",
             "src": "/assets/img/showcase/var-outpainting-focus.webp",
-            "alt": "Input, VAR and SRDD outpainting results from the paper.",
-            "caption": "Input, VAR and SRDD outpainting results from the paper.",
+            "alt": "An input image with a region to extend, next to the extensions generated by VAR and SRDD.",
+            "caption": "The input sets the visible part of the image. VAR and SRDD extend it beyond that region.",
           },
           {
             "label": "Super-resolution",
             "src": "/assets/img/showcase/var-superresolution-focus.webp",
-            "alt": "Input, VAR and SRDD super-resolution results from the paper.",
-            "caption": "Input, VAR and SRDD super-resolution results from the paper.",
+            "alt": "A low-resolution input image alongside higher-resolution reconstructions from VAR and SRDD.",
+            "caption": "VAR and SRDD reconstruct a higher-resolution image from the same input.",
           },
         ],
       "image": "/assets/img/showcase/scale-wise-var-1-preview.webp",
@@ -487,11 +498,22 @@
               ["AFHQ", "Unconditional", "14.74", "13.14"],
             ],
           "source": "Scale-Wise VAR, arXiv preprint 2025, Table 1",
-          "note": "MiniImageNet FID decreases by 20.2% relative to VAR.",
+          "note": "Lower FID means the generated images more closely matched the distribution of real images.",
         },
       "outcome": "Refine generated images",
       "outcome_detail": "Use the connection to bring diffusion-style refinement and reconstruction tools into a visual autoregressive model.",
-      "evidence_intro": "The comparison uses a matched 200-epoch training study across four benchmarks. Lower FID indicates closer agreement between generated and reference image distributions.",
+      "evidence_intro": "SRDD produced the lower FID on all four datasets after 200 training epochs. Its largest relative reduction was on MiniImageNet, where FID fell from 21.01 to 16.76.",
+      "method_details":
+        [
+          {
+            "title": "Predicting the next scale",
+            "body": "An ordinary visual autoregressive transformer uses all previous scales to predict a finer grid of image tokens. Restricting attention to the immediately preceding scale makes the generation process equivalent to discrete diffusion.",
+          },
+          {
+            "title": "Revising uncertain tokens",
+            "body": "SRDD identifies tokens the model assigned a low probability and samples them again at the same resolution. More confident predictions stay in place to guide the revision.",
+          },
+        ],
       "method_figures":
         [
           {
@@ -505,12 +527,12 @@
   "nvidia-mesh-properties":
     {
       "headline": "Understand the parts and materials of 3D objects.",
-      "pitch": "Use visual foundation models and multimodal reasoning to divide 3D objects into meaningful parts and estimate what those parts are made of.",
+      "pitch": "This 3D vision system identifies the parts of a mesh and estimates what each part is made of. It combines views of the same object so the material labels line up on its surface.",
       "theme": "3D and visual understanding",
       "metric": "9.752",
       "metric_label": "mass-estimation ADE",
       "context": "NeRF2Physics: 10.846. ABO-500 evaluation in the SmartTagger research draft.",
-      "caveat": "Research-draft results improve ADE, ALDE and MnRE, but APE worsens. Material properties are inferred estimates. The patent is a published application.",
+      "caveat": "SmartTagger improved three of the four measures. Its absolute percentage error (APE) was higher than NeRF2Physics on this test.",
       "role": "Research intern",
       "problem": "A mesh describes geometry and appearance, but many downstream tasks need meaningful parts and an estimate of what those parts are made of.",
       "idea": "Aggregate visual foundation-model features across rendered views into a consistent 3D feature field. Use part grouping and multimodal reasoning to estimate semantic and material labels.",
@@ -518,17 +540,16 @@
         [
           {
             "label": "Parts and materials",
-            "src": "/assets/img/showcase/nvidia-mesh-properties-1.webp",
-            "caption": "Original research-draft examples of 3D part segmentation and material estimation.",
-            "alt": "Original research-draft examples of 3D part segmentation and material estimation.",
-            "preview": "/assets/img/showcase/nvidia-mesh-properties-1-preview.webp",
+            "src": "/assets/img/showcase/nvidia-patent-fig3.webp",
+            "caption": "Figure 3 from our published patent application follows a furniture mesh from part segmentation to material labels.",
+            "alt": "A furniture mesh, its parts grouped into clusters, and the material assigned to each region.",
             "featured": true,
           },
           {
             "label": "Part comparisons",
             "src": "/assets/img/showcase/nvidia-mesh-properties-2.webp",
-            "caption": "Omniverse qualitative comparison with NeRF2Physics. This is a separate dataset from the mass-estimation benchmark.",
-            "alt": "Omniverse qualitative comparison with NeRF2Physics. This is a separate dataset from the mass-estimation benchmark.",
+            "caption": "NeRF2Physics and SmartTagger part predictions on Omniverse assets.",
+            "alt": "Side-by-side part predictions from NeRF2Physics and SmartTagger on rendered 3D objects.",
             "preview": "/assets/img/showcase/nvidia-mesh-properties-2-preview.webp",
             "wide": true,
           },
@@ -536,23 +557,23 @@
       "image": "/assets/img/showcase/nvidia-mesh-properties-1-preview.webp",
       "evidence":
         {
-          "headers": ["Metric", "NeRF2- Physics", "Ours"],
+          "headers": ["Metric", "NeRF2Physics", "SmartTagger"],
           "rows": [["ADE", "10.846", "9.752"], ["ALDE", "1.489", "1.285"], ["APE", "0.790", "0.834"], ["MnRE", "0.300", "0.365"]],
           "source": "NVIDIA research draft, SmartTagger, Table 1",
-          "note": "Lower ADE, ALDE and higher MnRE. APE does not improve.",
+          "note": "Lower values are better for ADE, ALDE and APE. Higher values are better for MnRE.",
         },
       "outcome": "Add meaning to 3D geometry",
       "outcome_detail": "Connect a mesh with estimated part names, materials and physical properties that go beyond its shape and appearance.",
-      "evidence_intro": "These research-draft results compare mass estimates on ABO-500. The framework improves some error measures and worsens another.",
+      "evidence_intro": "The SmartTagger research draft compared object-mass estimates with NeRF2Physics on ABO-500.",
       "method_details":
         [
           {
-            "title": "From rendered views to parts",
-            "body": "Foundation-model features and region masks from multiple rendered views are refined into a consistent 3D feature field. Clustering and multimodal reasoning produce part groups and estimated material labels.",
+            "title": "From images to a labeled mesh",
+            "body": "The system renders the object from several angles and matches regions in those images to points on the mesh. It groups points that belong to the same part and assigns likely materials to each group.",
           },
           {
-            "title": "Research and invention",
-            "body": "This work is documented in the SmartTagger research draft. I am a co-inventor on U.S. Patent Application 19/024,394, published as US20260038283A1 on February 5, 2026. The mass-estimation benchmark is reported in the draft, separately from the patent application.",
+            "title": "Patent application",
+            "body": "I am a co-inventor on U.S. patent application US20260038283A1, “System and Method of Semantic Segmentation and Material Identification of 3D Objects,” published February 5, 2026.",
           },
         ],
       "method_figures":
@@ -570,12 +591,12 @@
   "control2control":
     {
       "headline": "Edit images while keeping the scene consistent.",
-      "pitch": "I worked on Control2Control during my Adobe internship. The project uses sketches, poses and layouts to edit an image while helping preserve the surrounding scene.",
+      "pitch": "Control2Control is a training-free diffusion editor. Draw glasses on a corgi, move a cup across a table or change a person’s pose, and the model estimates which part of the image to edit.",
       "theme": "Control and composition",
       "metric": "No retraining",
       "metric_label": "for the spatial editing pipeline",
       "context": "Qualitative sketch, pose and layout examples from the Adobe research draft.",
-      "caveat": "Large edits can shift object identity, and errors in the estimated mask can change background details. These results are from the research draft.",
+      "caveat": "Large moves can change the subject’s appearance. If the estimated mask includes part of the background, that region can change too.",
       "role": "Research intern",
       "problem": "Changing an object’s shape or position can inadvertently regenerate the rest of the image. Spatial controls need to support the requested edit while retaining content elsewhere.",
       "idea": "Estimate the changed region from source/target attention features. Transfer target keys and values inside the mask and source keys and values outside it while denoising.",
@@ -631,7 +652,7 @@
       "comparison": "/assets/img/showcase/control2control-comparison.webp",
       "outcome": "Change the intended region",
       "outcome_detail": "Apply spatial edits with pretrained models. Attention transfer helps retain content outside the region being changed.",
-      "evidence_intro": "The draft shows qualitative edits rather than a completed quantitative benchmark.",
+      "evidence_intro": "The Adobe research draft illustrates sketch, layout and pose edits.",
       "edit_panels":
         [
           {
@@ -651,16 +672,16 @@
             "alt": "Edited generated corgi wearing sunglasses, with the surrounding road scene largely preserved.",
           },
         ],
-      "edit_caption": "The sketch requests glasses, and the text prompt adds “wearing sunglasses.” Control2Control estimates the edit region internally.",
+      "edit_caption": "The sketch places the glasses and the prompt specifies sunglasses. The editor estimates its own mask.",
       "method_details":
         [
           {
-            "title": "Source and edited branches",
-            "body": "The source branch uses the original spatial condition, while the target branch uses the edited sketch, pose or layout. Both use pretrained diffusion and spatial-control models; a new editor is not trained for each requested change.",
+            "title": "Compare the original and edited controls",
+            "body": "Two passes use the same pretrained models. One follows the original spatial control and the other follows the revised sketch, pose or layout.",
           },
           {
-            "title": "Estimate the changed region",
-            "body": "The method accumulates source and target self-attention features over intermediate denoising steps. Low-rank filtering of their difference and thresholding produce an edit mask, which selects where the target is allowed to change.",
+            "title": "Find the edit region",
+            "body": "The editor compares self-attention features from the two passes over several denoising steps. It filters their differences and turns the strongest changes into a mask.",
           },
         ],
       "method_figures":
@@ -669,11 +690,11 @@
             "label": "Attention-transfer diagram",
             "src": "/assets/img/showcase/control2control-attention-complete.webp",
             "preview": "/assets/img/showcase/control2control-attention-complete-preview.webp",
-            "caption": "The target keeps its own queries. The mask selects target keys and values inside the edit region and source keys and values elsewhere.",
-            "alt": "Complete attention-transfer diagram. The target keeps its own queries; the mask chooses target keys and values inside the edit region and source keys and values elsewhere.",
+            "caption": "Revitalized attention transfer keeps features from the source outside the estimated edit region.",
+            "alt": "The target branch keeps its own queries. A spatial mask selects target keys and values inside the edit and source keys and values elsewhere.",
           },
         ],
-      "qualitative_result": "The draft demonstrates adding an accessory with a sketch, moving objects and changing poses using pretrained models.",
+      "qualitative_result": "In the examples above, the edited corgi wears sunglasses on the same stretch of road, the cup moves to the right on the table, and the person changes pose in the café.",
       "media_ratio": "728 / 240",
       "hero_image": "/assets/img/showcase/control2control-edited.webp",
       "comparison_slider": true,
@@ -744,12 +765,12 @@
   "petalface":
     {
       "headline": "Adapt face models with lightweight training.",
-      "pitch": "Adapt a strong face-recognition model to degraded images by training small quality-dependent adapters instead of the entire backbone.",
+      "pitch": "PETALface adapts a face-recognition model to low-resolution images by training just 0.48% of its parameters. Two small adapters adjust to the quality of each face.",
       "theme": "3D and visual understanding",
       "metric": "0.48%",
       "metric_label": "of parameters trained",
       "context": "BRIAR TAR: 45.93% pretrained, 55.35% with PETALface. Swin-B / WebFace4M.",
-      "caveat": "The comparison uses BRIAR Protocol 3.1 and differs from the FG 2025 BRIAR study. Full fine-tuning reaches 29.68% under this protocol.",
+      "caveat": "Fine-tuning the full model reduced the genuine-match rate to 29.68% in this experiment.",
       "role": "Co-author",
       "problem": "A high-quality gallery and a degraded probe occupy different visual domains. Full fine-tuning can weaken a strong pretrained recognition model.",
       "idea": "Keep the backbone frozen and train two low-rank adapter branches. Weight their contributions with an image-quality estimate for each input.",
@@ -758,8 +779,8 @@
           {
             "label": "Gallery and probe",
             "src": "/assets/img/showcase/petalface-1.webp",
-            "caption": "Original BRIAR examples and image-quality analysis.",
-            "alt": "Original BRIAR examples and image-quality analysis.",
+            "caption": "Reference photographs and lower-quality images from BRIAR.",
+            "alt": "Clear reference faces and degraded comparison images alongside their image-quality analysis.",
             "preview": "/assets/img/showcase/petalface-1-preview.webp",
             "featured": true,
           },
@@ -770,20 +791,20 @@
           "headers": ["Adaptation", "BRIAR TAR at FAR 0.1%"],
           "rows": [["Pretrained", "45.93%"], ["Full fine-tuning", "29.68%"], ["PETALface", "55.35%"]],
           "source": "WACV 2025, Table 2. Swin-B, WebFace4M, BRIAR Protocol 3.1.",
-          "note": "Higher TAR is better. Only 0.48% of parameters are trained by PETALface.",
+          "note": "TAR is the proportion of genuine matches the system accepts.",
         },
       "outcome": "Adapt a small part of the model",
       "outcome_detail": "Keep the pretrained backbone frozen and adjust two lightweight adapters according to the quality of each face image.",
-      "evidence_intro": "The adapters improve face verification compared with the pretrained model and full fine-tuning in this test. TAR is the proportion of genuine matches accepted at a fixed false-accept rate.",
+      "evidence_intro": "On BRIAR, PETALface accepted 55.35% of genuine matches at a 0.1% false-accept rate. The original pretrained model accepted 45.93% at that operating point.",
       "method_details":
         [
           {
-            "title": "Quality-weighted adapters",
-            "body": "PETALface keeps the recognition backbone frozen and trains two LoRA branches, using only 0.48% of the parameters. An image-quality estimate weights their contributions for each input.",
+            "title": "Two adapters, one recognition model",
+            "body": "PETALface adds two low-rank adapters to the attention layers of a pretrained transformer and keeps the backbone frozen. One adapter specializes in clearer faces and the other in lower-quality faces.",
           },
           {
-            "title": "Adapting across image quality",
-            "body": "Quality-dependent weighting addresses the mismatch between clear gallery images and degraded probes while retaining the pretrained representation. The reported BRIAR comparison uses Swin-B, WebFace4M and Protocol 3.1.",
+            "title": "Matching a distant face to a clear photograph",
+            "body": "An image-quality estimator weights the two adapters for each face. The same recognition system can then compare a distant or blurry image with a high-quality reference photograph.",
           },
         ],
       "method_figures":
@@ -800,12 +821,12 @@
   "crowddiff":
     {
       "headline": "Improve crowd counting with multiple predictions.",
-      "pitch": "Generate several possible crowd maps and combine their head detections to reduce counting errors in dense or ambiguous scenes.",
+      "pitch": "CrowdDiff counts people in dense photographs by sampling several crowd maps from a diffusion model. It combines the head locations across predictions so that a person missed in one map can still be counted.",
       "theme": "3D and visual understanding",
       "metric": "66.97",
       "metric_label": "UCF-QNRF counting MAE",
       "context": "Eight hypotheses versus 74.59 MAE with one. Lower is better.",
-      "caveat": "Runtime increases from 210 to 1,360 ms. The paper selects four hypotheses as its quality/runtime tradeoff.",
+      "caveat": "Four maps took 770 ms per image. Eight reduced the average error by another two people and took 1.36 seconds.",
       "role": "Co-author",
       "problem": "Dense crowds contain occlusions, ambiguous head locations and background structure. A single density prediction cannot express every plausible interpretation.",
       "idea": "Sample several detailed density maps, convert them into head-location hypotheses, and fuse complementary detections while rejecting duplicate locations.",
@@ -814,16 +835,16 @@
           {
             "label": "A dense scene",
             "src": "/assets/img/showcase/crowddiff-1.webp",
-            "caption": "One dense scene: ground truth 1,155, CrowdDiff 1,142, Chfl 1,187.6 and SUA 1,199.4. Parenthesized counts refer to the enlarged crop.",
-            "alt": "Complete Figure 1: ground truth 1,155, CrowdDiff 1,142, Chfl 1,187.6 and SUA 1,199.4. Parenthesized values are counts in the enlarged crop. These are results for one image, not aggregate benchmark scores.",
+            "caption": "CrowdDiff counted 1,142 people in this photograph. The annotated count is 1,155. Numbers in parentheses refer to the enlarged crop.",
+            "alt": "A dense crowd photograph alongside the reference count and predicted crowd maps. An enlarged region shows how the methods resolve individual heads.",
             "preview": "/assets/img/showcase/crowddiff-1-preview.webp",
             "featured": true,
           },
           {
             "label": "Density hypotheses",
             "src": "/assets/img/showcase/crowddiff-2.webp",
-            "caption": "Green detections enter the fused map. Red detections are rejected. GT is the ground-truth count, and Final is the fused count.",
-            "alt": "Published fusion sequence with original count labels. Green detections are accepted into the fused map; red detections are rejected. GT is the ground-truth count, and Final is the count after combining the hypotheses.",
+            "caption": "Green marks add a head to the count. Red marks indicate detections that overlap heads already counted.",
+            "alt": "Successive density maps contribute accepted head locations in green. Repeated detections are marked in red.",
             "preview": "/assets/img/showcase/crowddiff-2-preview.webp",
             "wide": true,
           },
@@ -840,11 +861,22 @@
               ["8", "66.97", "122.44", "1,360 ms"],
             ],
           "source": "CVPR 2024, Table 6. UCF-QNRF ablation.",
-          "note": "Lower error is better. More hypotheses increase inference time; the paper selects four.",
+          "note": "MAE is the average absolute difference between the predicted and the annotated count.",
         },
       "outcome": "Resolve ambiguous crowd scenes",
       "outcome_detail": "Use complementary predictions to find missed people while rejecting repeated detections. More predictions improve accuracy but take longer.",
-      "evidence_intro": "Sampling more density maps reduces counting error and increases runtime. MAE is the average absolute error in the estimated number of people.",
+      "evidence_intro": "On UCF-QNRF, combining four maps cut the average counting error from about 75 people per image to 69. Each additional map costs inference time.",
+      "method_details":
+        [
+          {
+            "title": "Locating people in a dense crowd",
+            "body": "During training, each annotated head becomes a narrow peak on a density map. The diffusion model learns to generate maps with peaks that stay distinct even when people stand close together.",
+          },
+          {
+            "title": "Combining several predictions",
+            "body": "Each sample suggests a slightly different set of head locations. CrowdDiff merges new detections and rejects nearby duplicates, then counts the remaining heads.",
+          },
+        ],
       "method_figures":
         [
           {

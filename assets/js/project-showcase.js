@@ -11,6 +11,8 @@
   const filters = [...document.querySelectorAll("[data-project-filter]")];
   const cards = [...document.querySelectorAll("#papers [data-project-card]")];
   const status = document.querySelector("[data-filter-status]");
+  const filterGroup = document.querySelector("[data-project-filters]");
+  if (filterGroup) filterGroup.hidden = false;
   filters.forEach((button) =>
     button.addEventListener("click", () => {
       const theme = button.dataset.projectFilter;
@@ -20,7 +22,7 @@
         card.hidden = theme !== "all" && card.dataset.theme !== theme;
         if (!card.hidden) count++;
       });
-      if (status) status.textContent = count + " research project" + (count === 1 ? "" : "s");
+      if (status) status.textContent = count + " paper" + (count === 1 ? "" : "s");
     })
   );
   const dialog = document.querySelector("[data-figure-dialog]");

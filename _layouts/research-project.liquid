@@ -8,24 +8,19 @@ layout: project-showcase
     <div class="showcase-container">
       <a class="case-back" href="{{ '/projects/' | relative_url }}">← All projects</a>
       <p class="showcase-eyebrow">
-        {% if project.company -%}
-          {{- project.company }}
-          {{ project.period -}}
-          {%- unless project.presentation_status %}
-            · {{ project.venue }}
-            {{ project.year -}}
-          {%- endunless -%}
-        {%- else -%}
-          {{- project.venue }}
-          {{ project.year -}}
-        {%- endif %}
-        {%- if project.presentation_status %} · {{ project.presentation_status }}{% endif %}
+        {% if project.company %}{{ project.company }} · {{ project.period }} · {% endif %}
+        {% if project.presentation_status %}
+          {{ project.presentation_status }}
+        {% else %}
+          {{ project.venue }}
+          {{ project.year }}
+        {% endif %}
+        {% if story.role %} · {{ story.role }}{% endif %}
       </p>
       <h1>{{ project.title }}</h1>
       <p class="case-pitch">{{ story.pitch }}</p>
-      <p class="case-role">{{ story.role }}</p>
       <nav class="case-section-nav" aria-label="Case study sections">
-        <a href="#method">How it works</a><a href="#results">Results</a><a href="#slides">Presentation</a>
+        <a href="#results">Results</a><a href="#method">Method</a><a href="#slides">Presentation</a>
         {%- for link in project.links -%}
           <a class="case-source-link" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }} ↗</a>
         {%- endfor %}
@@ -83,9 +78,48 @@ layout: project-showcase
         {%- endfor %}
       </div>
     </section>
+    <section class="case-section case-evidence" id="results" aria-labelledby="results-heading">
+      <div class="case-section-heading">
+        <h2 id="results-heading">Results</h2>
+      </div>
+      {% if story.evidence %}
+        <p class="case-evidence-intro">{{ story.evidence_intro }}</p>
+      {% endif %}
+      {% if page.project_key == 'crowddiff' %}
+        <div class="crowd-explorer" data-crowd-explorer>
+          <div>
+            <h3>Counting accuracy and runtime</h3>
+            <p>Choose the number of sampled hypotheses from the published ablation.</p>
+            <div class="crowd-choices" role="group" aria-label="Number of crowd hypotheses">
+              {% assign hypotheses = '1,2,4,8' | split: ',' -%}
+              {%- for count in hypotheses -%}
+                <button type="button" data-hypotheses="{{ count }}" aria-pressed="{% if count == '4' %}true{% else %}false{% endif %}">
+                  {{ count }}
+                </button>
+              {%- endfor %}
+            </div>
+          </div>
+          <div class="crowd-readouts" role="status" aria-live="polite">
+            <p><strong data-crowd-mae>68.95</strong><span>Average counting error (people)</span></p>
+            <p><strong data-crowd-time>770 ms</strong><span>Reported inference time</span></p>
+          </div>
+        </div>
+      {% endif %}
+      {% if story.evidence %}
+        {% include case-evidence.liquid evidence=story.evidence label=project.title %}
+        {% for evidence in story.additional_evidence -%}
+          {%- include case-evidence.liquid evidence=evidence label=project.title -%}
+        {%- endfor %}
+      {% else %}
+        <p class="case-readable">{{ story.qualitative_result | default: story.evidence_intro }}</p>
+      {% endif %}
+      {% if story.caveat %}
+        <p class="case-context">{{ story.caveat }}</p>
+      {% endif %}
+    </section>
     <section class="case-section" id="method">
       <div class="case-section-heading">
-        <h2>How it works</h2>
+        <h2>Method</h2>
       </div>
       {% if story.method_details %}
         {% for detail in story.method_details %}
@@ -131,45 +165,6 @@ layout: project-showcase
           {% endif %}
         </div>
       {% endif %}
-    </section>
-    <section class="case-section case-evidence" id="results" aria-labelledby="results-heading">
-      <div class="case-section-heading">
-        <h2 id="results-heading">Results</h2>
-      </div>
-      {% if story.evidence %}
-        <p class="case-evidence-intro">{{ story.evidence_intro }}</p>
-      {% endif %}
-      {% if page.project_key == 'crowddiff' %}
-        <div class="crowd-explorer" data-crowd-explorer>
-          <div>
-            <h3>Counting accuracy and runtime</h3>
-            <p>Choose the number of sampled hypotheses from the published ablation.</p>
-            <div class="crowd-choices" role="group" aria-label="Number of crowd hypotheses">
-              {% assign hypotheses = '1,2,4,8' | split: ',' -%}
-              {%- for count in hypotheses -%}
-                <button type="button" data-hypotheses="{{ count }}" aria-pressed="{% if count == '4' %}true{% else %}false{% endif %}">
-                  {{ count }}
-                </button>
-              {%- endfor %}
-            </div>
-          </div>
-          <div class="crowd-readouts" role="status" aria-live="polite">
-            <p><strong data-crowd-mae>68.95</strong><span>Average counting error (people)</span></p>
-            <p><strong data-crowd-time>770 ms</strong><span>Reported inference time</span></p>
-          </div>
-        </div>
-      {% endif %}
-      {% if story.evidence %}
-        {% include case-evidence.liquid evidence=story.evidence label=project.title %}
-        {% for evidence in story.additional_evidence -%}
-          {%- include case-evidence.liquid evidence=evidence label=project.title -%}
-        {%- endfor %}
-      {% else %}
-        <p class="case-readable">{{ story.qualitative_result | default: story.evidence_intro }}</p>
-      {% endif %}
-      <div class="case-context">
-        <p>{{ story.caveat }}</p>
-      </div>
     </section>
     <section class="case-section case-slides" id="slides">
       <div class="case-section-heading">
