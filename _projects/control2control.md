@@ -1,7 +1,7 @@
 ---
 layout: research-project
 title: Control2Control
-description: Revitalized attention transfer for consistent diffusion image editing.
+description: "Control2Control uses changes in a sketch, pose, or layout to locate the part of an image to edit while preserving the rest of the scene."
 project_key: control2control
 research_project: true
 project_group: industry

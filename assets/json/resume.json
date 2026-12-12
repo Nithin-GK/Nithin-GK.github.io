@@ -4,18 +4,12 @@
     "label": "Research Engineer",
     "image": "",
     "url": "https://nithin-gk.github.io/",
-    "summary": "My research focuses on large-scale model training, generative modeling, multimodal learning, synthetic data, and 3D understanding.",
-    "location": {
-      "address": "3501 Saint Paul Street, Apt 935",
-      "city": "Baltimore",
-      "region": "MD",
-      "countryCode": "US"
-    },
+    "summary": "I build and evaluate multimodal agents and develop generative models for image synthesis and 3D reconstruction.",
     "profiles": [
       {
         "network": "Google Scholar",
         "username": "_julgEYAAAAJ",
-        "url": "https://scholar.google.com.eg/citations?user=_julgEYAAAAJ&hl=en"
+        "url": "https://scholar.google.com/citations?user=_julgEYAAAAJ&hl=en"
       },
       {
         "network": "GitHub",
@@ -184,7 +178,7 @@
     {
       "name": "Frameworks",
       "icon": "fa-solid fa-brain",
-      "keywords": ["PyTorch", "JAX"]
+      "keywords": ["PyTorch"]
     },
     {
       "name": "Generative Models",
@@ -233,28 +227,6 @@
       "summary": "India's surveillance satellite - Built a Down-sampler and FFT-based Signal Analyzer",
       "startDate": "2017-05-01",
       "endDate": "2017-07-01"
-    }
-  ],
-  "references": [
-    {
-      "name": "Dr. Ming-Yu Liu",
-      "icon": "fa-solid fa-user",
-      "reference": "Vice President of Research, NVIDIA. Email: mingyul@nvidia.com"
-    },
-    {
-      "name": "Dr. Soraya Stevens",
-      "icon": "fa-solid fa-user",
-      "reference": "Principal Software Engineer, STR. Email: soraya.stevens@str.us"
-    },
-    {
-      "name": "Dr. Anoop Cherian",
-      "icon": "fa-solid fa-user",
-      "reference": "Principal Research Scientist, MERL. Email: cherian@merl.com"
-    },
-    {
-      "name": "Dr. JP Lewis",
-      "icon": "fa-solid fa-user",
-      "reference": "Research Scientist, NVIDIA Research. Email: jpl@nvidia.com"
     }
   ]
 }

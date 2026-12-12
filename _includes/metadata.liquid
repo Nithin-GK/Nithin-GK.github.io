@@ -16,6 +16,14 @@
 
 {% capture author_name %}{{ site.first_name }}{% if site.middle_name %} {{ site.middle_name }}{% endif %} {{ site.last_name }}{% endcapture %}
 
+{% assign meta_description = page.meta_description | default: page.description | default: site.description | strip_html | strip %}
+{% assign preview_image = page.og_image | default: site.og_image %}
+{% if page.project_key %}
+  {% assign project_meta = site.data.research_projects[page.project_key] %}
+  {% assign project_story = site.data.project_showcase[page.project_key] %}
+  {% assign preview_image = project_story.video.poster | default: project_story.hero_image | default: project_story.image | default: preview_image %}
+{% endif %}
+
 <!-- Standard metadata -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -39,7 +47,7 @@
   {% endif %}
 </title>
 <meta name="author" content="{{ author_name }}">
-<meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
+<meta name="description" content="{{ meta_description | escape }}">
 {% if page.keywords or site.keywords %}
   <meta name="keywords" content="{% if page.keywords %}{{ page.keywords }}{% else %}{{ site.keywords }}{% endif %}">
 {% endif %}
@@ -56,19 +64,19 @@
   <meta property="og:site_name" content="{{ title }}">
   <meta property="og:type" content="{% if is_blog_post %}article{% else %}website{% endif %}">
   <meta property="og:title" content="{% if page.title and page.url != '/' %}{{ title }} | {{ page.title }}{% else %}{{ title }}{% endif %}">
-  <meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url | remove_first: 'index.html' }}">
-  <meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
-  {% if page.og_image or site.og_image %}
-    <meta property="og:image" content="{% if page.og_image %}{{ page.og_image }}{% else %}{{ site.og_image }}{% endif %}">
+  <meta property="og:url" content="{{ page.canonical_path | default: page.url | remove_first: 'index.html' | absolute_url | escape }}">
+  <meta property="og:description" content="{{ meta_description | escape }}">
+  {% if preview_image %}
+    <meta property="og:image" content="{{ preview_image | absolute_url | escape }}">
   {% endif %}
   <meta property="og:locale" content="{{ site.lang }}">
 
   <!-- Twitter card -->
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="{% if page.project_key %}summary_large_image{% else %}summary{% endif %}">
   <meta name="twitter:title" content="{% if page.title and page.url != '/' %}{{ page.title }}{% else %}{{ title }}{% endif %}">
-  <meta name="twitter:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
-  {% if page.og_image or site.og_image %}
-    <meta name="twitter:image" content="{% if page.og_image %}{{ page.og_image }}{% else %}{{ site.og_image }}{% endif %}">
+  <meta name="twitter:description" content="{{ meta_description | escape }}">
+  {% if preview_image %}
+    <meta name="twitter:image" content="{{ preview_image | absolute_url | escape }}">
   {% endif %}
   {% if site.x_username %}
     <meta name="twitter:site" content="@{{ site.x_username }}">
@@ -80,24 +88,50 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "@id": {{ '/#person' | absolute_url | jsonify }},
-      "name": {{ site.title | jsonify }},
+      "@type": "ProfilePage",
       "url": {{ '/' | absolute_url | jsonify }},
-      "image": {{ page.profile.image | prepend: '/assets/img/' | absolute_url | jsonify }},
-      "description": {{ page.description | default: site.description | strip | jsonify }},
-      "jobTitle": "Research Engineer",
-      "worksFor": { "@type": "Organization", "name": "Apple" },
-      "alumniOf": [
-        { "@type": "CollegeOrUniversity", "name": "Johns Hopkins University" },
-        { "@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Madras" }
-      ],
-      "knowsAbout": ["Generative models", "Multimodal learning", "Diffusion models", "Synthetic data", "3D vision"],
-      "sameAs": [
-        {{ 'https://scholar.google.com/citations?user=' | append: site.data.socials.scholar_userid | jsonify }},
-        {{ 'https://github.com/' | append: site.data.socials.github_username | jsonify }},
-        {{ 'https://www.linkedin.com/in/' | append: site.data.socials.linkedin_username | append: '/' | jsonify }}
-      ]
+      "mainEntity": {
+        "@type": "Person",
+        "@id": {{ '/#person' | absolute_url | jsonify }},
+        "name": {{ site.title | jsonify }},
+        "alternateName": "Nithin GK",
+        "url": {{ '/' | absolute_url | jsonify }},
+        "image": {{ page.profile.image | prepend: '/assets/img/' | absolute_url | jsonify }},
+        "description": {{ meta_description | jsonify }},
+        "jobTitle": "Research Engineer",
+        "worksFor": { "@type": "Organization", "name": "Apple" },
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "Johns Hopkins University" },
+          { "@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Madras" }
+        ],
+        "knowsAbout": ["Multimodal agents", "Model evaluation", "Diffusion models", "Synthetic data", "3D vision"],
+        "sameAs": [
+          {{ 'https://scholar.google.com/citations?user=' | append: site.data.socials.scholar_userid | jsonify }},
+          {{ 'https://github.com/' | append: site.data.socials.github_username | jsonify }},
+          {{ 'https://www.linkedin.com/in/' | append: site.data.socials.linkedin_username | append: '/' | jsonify }}
+        ]
+      }
+    }
+  </script>
+{% elsif page.project_key and project_meta %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": {{ project_meta.title | jsonify }},
+      "url": {{ page.url | absolute_url | jsonify }},
+      "description": {{ meta_description | jsonify }},
+      "image": {{ preview_image | absolute_url | jsonify }},
+      "author": {
+        "@type": "Person",
+        "@id": {{ '/#person' | absolute_url | jsonify }},
+        "name": {{ site.title | jsonify }}
+      }{% if project_meta.source_url %},
+      "citation": {
+        "@type": "CreativeWork",
+        "name": {{ project_meta.paper_title | jsonify }},
+        "url": {{ project_meta.source_url | jsonify }}
+      }{% endif %}
     }
   </script>
 {% endif %}

@@ -2,7 +2,8 @@
 layout: project-showcase
 title: Projects
 permalink: /projects/
-description: Research internships and papers on synthetic training data, 3D vision, image generation, and visual recognition.
+description: Explore Nithin Gopalakrishnan Nair’s research on multimodal generation and 3D vision, including Steered Diffusion, Unite and Conquer, and MaxFusion.
+og_image: /assets/img/showcase/unite-curated-lead.webp
 nav: true
 nav_order: 2.5
 navigation_group: projects

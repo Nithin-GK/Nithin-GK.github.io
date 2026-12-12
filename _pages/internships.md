@@ -4,6 +4,8 @@ title: Internships
 permalink: /internships/
 description: Research internships at Google, NVIDIA, Adobe and MERL.
 nav: false
+sitemap: false
+canonical_path: /projects/
 nav_order: 1.5
 navigation_group: projects
 ---

@@ -1,7 +1,7 @@
 ---
 layout: "research-project"
 title: "Steered Diffusion"
-description: "A general framework steers pretrained diffusion models during sampling for image-to-image and label-conditioned generation."
+description: "Steered Diffusion (ICCV 2023) guides one pretrained image generator through six tasks, including colorization and inpainting, without retraining it."
 project_key: "steered-diffusion"
 research_project: true
 project_group: industry

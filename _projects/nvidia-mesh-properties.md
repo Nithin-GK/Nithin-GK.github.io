@@ -1,7 +1,7 @@
 ---
 layout: research-project
 title: Physical-property assignment to 3D meshes
-description: Foundation models for part segmentation and material identification of 3D assets.
+description: "At NVIDIA, I developed a system that divides a 3D mesh into parts and estimates the material and physical properties of each part."
 project_key: nvidia-mesh-properties
 research_project: true
 project_group: industry

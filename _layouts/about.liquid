@@ -17,6 +17,8 @@ layout: default
     <div class="intro-bio">{{ content }}</div>
     <nav class="intro-links" aria-label="Contact and profiles">
       {% assign socials = site.data.socials %}
+      <a href="{{ '/projects/' | relative_url }}">Projects</a>
+      <a href="{{ '/cv/' | relative_url }}">CV</a>
       <a href="mailto:{{ socials.email }}">Email</a>
       <a href="https://scholar.google.com/citations?user={{ socials.scholar_userid }}">Google Scholar</a>
       <a href="https://github.com/{{ socials.github_username }}">GitHub</a>

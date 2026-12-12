@@ -130,7 +130,6 @@
     - title: "Frameworks"
       items:
         - "PyTorch"
-        - "JAX"
     - title: "Generative Models"
       items:
         - "Diffusion models"
