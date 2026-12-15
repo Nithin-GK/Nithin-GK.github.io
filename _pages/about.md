@@ -8,7 +8,7 @@ profile:
 selected_papers: true
 ---
 
-I’m a Research Engineer at Apple. I build and evaluate multimodal agents. When an agent misreads an interaction, I turn that mistake into a test and check whether a fix works on new examples.
+I’m a Research Engineer at Apple. I build and evaluate multimodal agents.
 
 My Ph.D. research at Johns Hopkins focused on controlling diffusion models. I developed [Steered Diffusion]({{ '/projects/steered-diffusion/' | relative_url }}) to use one pretrained generator for six tasks, including colorization and inpainting. [Unite and Conquer]({{ '/projects/unite-and-conquer/' | relative_url }}) combines independently trained models so a class label can specify the subject and a text prompt can set the scene. [MaxFusion]({{ '/projects/maxfusion/' | relative_url }}) lets a pose and a depth map guide the same image.
 
