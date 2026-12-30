@@ -760,6 +760,12 @@ h3 {
   font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
+.slide[id] {
+  scroll-margin-top: 5rem;
+}
+.project-page .slide figcaption a {
+  display: inline;
+}
 .slide img {
   border: 1px solid var(--border);
   border-radius: 0.25rem;

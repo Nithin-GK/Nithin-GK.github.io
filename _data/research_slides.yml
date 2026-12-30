@@ -25,6 +25,24 @@ google-nvs-3:
   width: 1424
   height: 385
 
+google-nvs-pca-early:
+  title: "PCA of early transformer layers"
+  takeaway: "The colors show three principal components of the token features. In Tok-D, the source maps show the tree line while the target maps remain smooth."
+  original: "/assets/slides/google-nvs-pca-early.webp"
+  alt: "PCA maps at layers 1, 4 and 8. LVSM shows smooth gradients in both rows. In Tok-D, the tree line is visible in the source row from the first layer."
+  figure: "/assets/slides/figures/google-nvs-pca-early.webp"
+  width: 1424
+  height: 468
+
+google-nvs-pca-late:
+  title: "PCA of later transformer layers"
+  takeaway: "By layer 18, the tree line appears in the Tok-D target map. The source and target maps in LVSM still look similar at layer 24."
+  original: "/assets/slides/google-nvs-pca-late.webp"
+  alt: "PCA maps at layers 14, 18 and 24. LVSM shows similar patterns in both rows. The Tok-D target map traces the tree line by layer 18."
+  figure: "/assets/slides/figures/google-nvs-pca-late.webp"
+  width: 1424
+  height: 468
+
 google-nvs-4:
   title: "Reconstruction on real scenes"
   takeaway: "With real-data training at 256 × 256, Tok-D raises PSNR by 1.13 dB on RealEstate10K and 1.64 dB on DL3DV relative to LVSM."
