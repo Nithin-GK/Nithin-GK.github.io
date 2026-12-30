@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="canonical" href="https://nithin-gk.github.io/research/gendeg/" />
+    <title>GenDeg | Nithin Gopalakrishnan Nair</title>
+    <meta name="description" content="GenDeg creates training pairs for image restoration by adding realistic distortions to clean photos." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/assets/img/nithin-portrait.webp" type="image/webp" />
+    <link rel="stylesheet" href="/assets/portfolio/stylesheet.css" />
+    <script src="/assets/portfolio/slides.js" defer></script>
+  </head>
+  <body>
+    <main class="page project-page">
+      <nav class="breadcrumb" aria-label="Site navigation">
+        <a href="/">Nithin Gopalakrishnan Nair</a>
+        <span><a href="/publications/">Publications</a> / <a href="/#all-projects">All projects</a></span>
+      </nav>
+      <header>
+        <h1>GenDeg</h1>
+        <p class="project-credit">
+          CVPR, 2025<br /><a href="https://sudraj2002.github.io/">Sudarshan Rajagopalan</a>, <strong>Nithin Gopalakrishnan Nair</strong>,
+          <a href="https://jayparanjape.github.io/website/">Jay N. Paranjape</a>,
+          <a href="https://scholar.google.com/citations?user=AkEXTbIAAAAJ&amp;hl=en">Vishal M. Patel</a>
+        </p>
+        <div class="links">
+          <a href="#slides">Slides</a> / <a href="https://arxiv.org/abs/2411.17687">Paper</a> /
+          <a href="https://github.com/sudraj2002/GenDeg">Code</a> / <a href="https://sudraj2002.github.io/gendegpage/">Results</a>
+        </div>
+      </header>
+      <p class="lead">GenDeg creates training pairs for image restoration by adding realistic distortions to clean photos.</p>
+      <p>
+        We control both the type and strength of six distortions, including haze, rain, and motion blur. That gave us over 550,000 paired examples to
+        train restoration models for unfamiliar conditions.
+      </p>
+      <figure class="research-figure">
+        <a href="/assets/img/showcase/gendeg-arch-focus.webp" aria-label="Enlarge the research figure"
+          ><img
+            src="/assets/img/showcase/gendeg-arch-focus.webp"
+            alt="A sandstone arch in low light, two restoration results, and the reference image."
+        /></a>
+        <figcaption>A sandstone arch in low light, two restoration results, and the reference image.</figcaption>
+      </figure>
+      <section class="deck" aria-labelledby="slides">
+        <div class="slide-nav">
+          <h2 id="slides">Slides</h2>
+          <div class="pager" hidden>
+            <button type="button" class="prev">Previous</button>
+            <span class="slide-num" role="status"></span>
+            <button type="button" class="next">Next</button>
+          </div>
+        </div>
+        <div class="slides">
+          <figure class="slide">
+            <a href="/assets/slides/gendeg-1-context.webp" aria-label="Open slide 1 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/gendeg-1-context.webp"
+                width="1600"
+                height="900"
+                alt="Restoration results across six degradation types, including inputs, baseline methods, variants trained with GenDS and ground truth. GD denotes GenDS training."
+            /></a>
+            <figcaption>Generating paired restoration data</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/gendeg-2-context.webp" aria-label="Open slide 2 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/gendeg-2-context.webp"
+                width="1600"
+                height="900"
+                alt="Three stages of the GenDeg pipeline showing generator training, degradation synthesis and restoration training, with the original legends."
+            /></a>
+            <figcaption>Learning to generate degradations</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/gendeg-3.webp" aria-label="Open slide 3 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/gendeg-3.webp"
+                width="1600"
+                height="900"
+                alt="Diagram showing how conditioning, structure correction and filtering select generated training pairs."
+            /></a>
+            <figcaption>Controlling degradation intensity</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/gendeg-4-results.webp" aria-label="Open slide 4 at full size"
+              ><img loading="lazy" src="/assets/slides/gendeg-4-results.webp" width="1600" height="900" alt="Restoration beyond the training set"
+            /></a>
+            <figcaption>Restoration beyond the training set</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/gendeg-5.webp" aria-label="Open slide 5 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/gendeg-5.webp"
+                width="1600"
+                height="900"
+                alt="Input scenes, outputs from Swin and NAFNet with and without GenDS training, and ground truth. GD marks models trained with GenDS."
+            /></a>
+            <figcaption>Restoring details in unfamiliar scenes</figcaption>
+          </figure>
+        </div>
+      </section>
+      <footer><a href="/projects/gendeg/">Full project details</a> / <a href="/#all-projects">All research projects</a></footer>
+    </main>
+  </body>
+</html>

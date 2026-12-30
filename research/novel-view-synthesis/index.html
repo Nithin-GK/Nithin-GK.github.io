@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="canonical" href="https://nithin-gk.github.io/research/novel-view-synthesis/" />
+    <title>Scaling Novel View Synthesis (S-NVS) | Nithin Gopalakrishnan Nair</title>
+    <meta name="description" content="S-NVS predicts what a scene looks like from a new camera angle using just two photographs." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/assets/img/nithin-portrait.webp" type="image/webp" />
+    <link rel="stylesheet" href="/assets/portfolio/stylesheet.css" />
+    <script src="/assets/portfolio/slides.js" defer></script>
+  </head>
+  <body>
+    <main class="page project-page">
+      <nav class="breadcrumb" aria-label="Site navigation">
+        <a href="/">Nithin Gopalakrishnan Nair</a>
+        <span><a href="/publications/">Publications</a> / <a href="/#all-projects">All projects</a></span>
+      </nav>
+      <header>
+        <h1>Scaling Novel View Synthesis (S-NVS)</h1>
+        <p class="project-credit">
+          Google Beam, 2025 · ICCV 2025<br /><strong>Nithin Gopalakrishnan Nair</strong>, Srinivas Kaza,
+          <a href="https://roxanneluo.github.io/">Xuan Luo</a>,
+          <a href="https://scholar.google.com/citations?user=AkEXTbIAAAAJ&amp;hl=en">Vishal M. Patel</a>,
+          <a href="https://stephenlombardi.github.io/">Stephen Lombardi</a>, <a href="https://jungyeonpark.com/">Jungyeon Park</a>
+        </p>
+        <div class="links">
+          <a href="#slides">Slides</a> / <a href="https://arxiv.org/abs/2509.06950">Paper</a> / <a href="https://scaling3dnvs.github.io/">Demos</a> /
+          <a href="https://patents.google.com/patent/US20260268589A1/en">Patent application</a>
+        </div>
+      </header>
+      <p class="lead">S-NVS predicts what a scene looks like from a new camera angle using just two photographs.</p>
+      <p>
+        We generated pairs of training views from a single photo and taught the model to reconstruct the original. Treating source images and target
+        camera rays separately helped the transformer learn from synthetic views even when they contained errors.
+      </p>
+      <figure class="research-figure">
+        <video
+          controls
+          muted
+          playsinline
+          preload="metadata"
+          aria-label="View synthesis demonstration with a plant and table"
+          src="/assets/video/s-nvs-plant.mp4"
+        ></video>
+        <figcaption>The two input views appear in the top corners. The moving view is the reconstruction.</figcaption>
+      </figure>
+      <figure class="research-figure">
+        <a href="/assets/img/showcase/novel-view-synthesis-lead.webp" aria-label="Enlarge the research figure"
+          ><img
+            src="/assets/img/showcase/novel-view-synthesis-lead.webp"
+            alt="Two input views of a vintage car beside the baseline reconstruction, our result, and the reference photo."
+        /></a>
+        <figcaption>Two input views of a vintage car beside the baseline reconstruction, our result, and the reference photo.</figcaption>
+      </figure>
+      <section class="deck" aria-labelledby="slides">
+        <div class="slide-nav">
+          <h2 id="slides">Slides</h2>
+          <div class="pager" hidden>
+            <button type="button" class="prev">Previous</button>
+            <span class="slide-num" role="status"></span>
+            <button type="button" class="next">Next</button>
+          </div>
+        </div>
+        <div class="slides">
+          <figure class="slide">
+            <a href="/assets/slides/google-nvs-1-context.webp" aria-label="Open slide 1 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/google-nvs-1-context.webp"
+                width="1600"
+                height="900"
+                alt="The same scene shown as input views, the LVSM baseline, the Tok-D reconstruction and ground truth."
+            /></a>
+            <figcaption>Learning to synthesize new views</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/google-nvs-2.webp" aria-label="Open slide 2 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/google-nvs-2.webp"
+                width="1600"
+                height="900"
+                alt="Training diagram showing generated source views entering the transformer and a real target image providing supervision."
+            /></a>
+            <figcaption>Where the training views come from</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/google-nvs-3-context.webp" aria-label="Open slide 3 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/google-nvs-3-context.webp"
+                width="1600"
+                height="900"
+                alt="The Tok-D and Tok-D Plus blocks use style embeddings to distinguish source and target features."
+            /></a>
+            <figcaption>Separating source and target tokens</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/google-nvs-4-context.webp" aria-label="Open slide 4 at full size"
+              ><img loading="lazy" src="/assets/slides/google-nvs-4-context.webp" width="1600" height="900" alt="Reconstruction on real scenes"
+            /></a>
+            <figcaption>Reconstruction on real scenes</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/google-nvs-5.webp" aria-label="Open slide 5 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/google-nvs-5.webp"
+                width="1600"
+                height="900"
+                alt="Input views, LVSM, Tok-D and ground truth shown side by side for scenes from the cross-dataset evaluation."
+            /></a>
+            <figcaption>Testing on unfamiliar scenes</figcaption>
+          </figure>
+        </div>
+      </section>
+      <footer><a href="/projects/novel-view-synthesis/">Full project details</a> / <a href="/#all-projects">All research projects</a></footer>
+    </main>
+  </body>
+</html>

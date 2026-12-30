@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="canonical" href="https://nithin-gk.github.io/research/petalface/" />
+    <title>PETALface | Nithin Gopalakrishnan Nair</title>
+    <meta name="description" content="PETALface adapts a face recognition model to blurry images by training just 0.48% of its parameters." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/assets/img/nithin-portrait.webp" type="image/webp" />
+    <link rel="stylesheet" href="/assets/portfolio/stylesheet.css" />
+    <script src="/assets/portfolio/slides.js" defer></script>
+  </head>
+  <body>
+    <main class="page project-page">
+      <nav class="breadcrumb" aria-label="Site navigation">
+        <a href="/">Nithin Gopalakrishnan Nair</a>
+        <span><a href="/publications/">Publications</a> / <a href="/#all-projects">All projects</a></span>
+      </nav>
+      <header>
+        <h1>PETALface</h1>
+        <p class="project-credit">
+          WACV, 2025 (Oral)<br /><a href="https://kartik-3004.github.io/portfolio/">Kartik Narayan</a>, <strong>Nithin Gopalakrishnan Nair</strong>,
+          <a href="https://scholar.google.com/citations?user=iFy2JdkAAAAJ">Jennifer Xu</a>,
+          <a href="https://engineering.jhu.edu/faculty/rama-chellappa/">Rama Chellappa</a>,
+          <a href="https://scholar.google.com/citations?user=AkEXTbIAAAAJ&amp;hl=en">Vishal M. Patel</a>
+        </p>
+        <div class="links">
+          <a href="#slides">Slides</a> / <a href="https://arxiv.org/abs/2412.07771">Paper</a> /
+          <a href="https://github.com/Kartik-3004/PETALface">Code</a> / <a href="https://huggingface.co/kartiknarayan/PETALface">Model</a>
+        </div>
+      </header>
+      <p class="lead">PETALface adapts a face recognition model to blurry images by training just 0.48% of its parameters.</p>
+      <p>
+        The pretrained model stays frozen while two small adapters learn to handle different image qualities. An image-quality estimate determines how
+        much each adapter contributes for a particular photo.
+      </p>
+      <figure class="research-figure">
+        <a href="/assets/img/showcase/petalface-1.webp" aria-label="Enlarge the research figure"
+          ><img
+            src="/assets/img/showcase/petalface-1.webp"
+            alt="Clear reference portraits above their low-resolution counterparts, with feature and image-quality comparisons."
+        /></a>
+        <figcaption>Clear reference portraits above their low-resolution counterparts, with feature and image-quality comparisons.</figcaption>
+      </figure>
+      <section class="deck" aria-labelledby="slides">
+        <div class="slide-nav">
+          <h2 id="slides">Slides</h2>
+          <div class="pager" hidden>
+            <button type="button" class="prev">Previous</button>
+            <span class="slide-num" role="status"></span>
+            <button type="button" class="next">Next</button>
+          </div>
+        </div>
+        <div class="slides">
+          <figure class="slide">
+            <a href="/assets/slides/petalface-1-visual.webp" aria-label="Open slide 1 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/petalface-1-visual.webp"
+                width="1600"
+                height="900"
+                alt="BRIAR gallery and probe examples with an image-quality analysis. The photographs are research inputs."
+            /></a>
+            <figcaption>Adapting face recognition with fewer parameters</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/petalface-2.webp" aria-label="Open slide 2 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/petalface-2.webp"
+                width="1600"
+                height="900"
+                alt="Gallery and probe photographs alongside the distribution of image quality for both groups."
+            /></a>
+            <figcaption>The gap between gallery and probe images</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/petalface-3.webp" aria-label="Open slide 3 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/petalface-3.webp"
+                width="1600"
+                height="900"
+                alt="Recognition architecture showing the frozen backbone, the two LoRA branches and their quality-dependent weights."
+            /></a>
+            <figcaption>Weighting adapters by image quality</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/petalface-4.webp" aria-label="Open slide 4 at full size"
+              ><img loading="lazy" src="/assets/slides/petalface-4.webp" width="1600" height="900" alt="Rank-1 recognition on TinyFace"
+            /></a>
+            <figcaption>Rank-1 recognition on TinyFace</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/petalface-5.webp" aria-label="Open slide 5 at full size"
+              ><img loading="lazy" src="/assets/slides/petalface-5.webp" width="1600" height="900" alt="Verification on BRIAR"
+            /></a>
+            <figcaption>Verification on BRIAR</figcaption>
+          </figure>
+        </div>
+      </section>
+      <footer><a href="/projects/petalface/">Full project details</a> / <a href="/#all-projects">All research projects</a></footer>
+    </main>
+  </body>
+</html>

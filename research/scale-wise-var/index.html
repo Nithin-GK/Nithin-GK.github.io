@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="canonical" href="https://nithin-gk.github.io/research/scale-wise-var/" />
+    <title>Scale-Wise VAR | Nithin Gopalakrishnan Nair</title>
+    <meta name="description" content="We showed when predicting an image one resolution at a time is equivalent to discrete diffusion." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/assets/img/nithin-portrait.webp" type="image/webp" />
+    <link rel="stylesheet" href="/assets/portfolio/stylesheet.css" />
+    <script src="/assets/portfolio/slides.js" defer></script>
+  </head>
+  <body>
+    <main class="page project-page">
+      <nav class="breadcrumb" aria-label="Site navigation">
+        <a href="/">Nithin Gopalakrishnan Nair</a>
+        <span><a href="/publications/">Publications</a> / <a href="/#all-projects">All projects</a></span>
+      </nav>
+      <header>
+        <h1>Scale-Wise VAR</h1>
+        <p class="project-credit">
+          WACV, 2027 (Oral)<br />Amandeep Kumar, <strong>Nithin Gopalakrishnan Nair</strong>,
+          <a href="https://scholar.google.com/citations?user=AkEXTbIAAAAJ&amp;hl=en">Vishal M. Patel</a>
+        </p>
+        <div class="links"><a href="#slides">Slides</a> / <a href="https://arxiv.org/abs/2509.22636">Paper</a></div>
+      </header>
+      <p class="lead">We showed when predicting an image one resolution at a time is equivalent to discrete diffusion.</p>
+      <p>
+        The connection holds when each prediction depends only on the previous scale. Our model uses that insight to revisit uncertain image regions
+        before adding finer details.
+      </p>
+      <figure class="research-figure">
+        <a href="/assets/img/showcase/scale-wise-var-1.webp" aria-label="Enlarge the research figure"
+          ><img
+            src="/assets/img/showcase/scale-wise-var-1.webp"
+            alt="Side-by-side samples from VAR and our refinement model, including birds, cats, dogs, and faces."
+        /></a>
+        <figcaption>Side-by-side samples from VAR and our refinement model, including birds, cats, dogs, and faces.</figcaption>
+      </figure>
+      <section class="deck" aria-labelledby="slides">
+        <div class="slide-nav">
+          <h2 id="slides">Slides</h2>
+          <div class="pager" hidden>
+            <button type="button" class="prev">Previous</button>
+            <span class="slide-num" role="status"></span>
+            <button type="button" class="next">Next</button>
+          </div>
+        </div>
+        <div class="slides">
+          <figure class="slide">
+            <a href="/assets/slides/scale-wise-var-1-context.webp" aria-label="Open slide 1 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/scale-wise-var-1-context.webp"
+                width="1600"
+                height="900"
+                alt="Published figure comparing image generation and zero-shot reconstruction with VAR and SRDD."
+            /></a>
+            <figcaption>A diffusion view of scale-wise generation</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/scale-wise-var-2.webp" aria-label="Open slide 2 at full size"
+              ><img loading="lazy" src="/assets/slides/scale-wise-var-2.webp" width="1600" height="900" alt="What the attention mask changes"
+            /></a>
+            <figcaption>What the attention mask changes</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/scale-wise-var-3-context.webp" aria-label="Open slide 3 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/scale-wise-var-3-context.webp"
+                width="1600"
+                height="900"
+                alt="VAR and Markovian VAR samples beside the first through fifth steps of simple and masked resampling."
+            /></a>
+            <figcaption>Refining an initial prediction</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/scale-wise-var-4.webp" aria-label="Open slide 4 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/scale-wise-var-4.webp"
+                width="1600"
+                height="900"
+                alt="Each triplet shows the input, the VAR result and the reconstruction from SRDD."
+            /></a>
+            <figcaption>Reconstruction without additional training</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/scale-wise-var-5-results.webp" aria-label="Open slide 5 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/scale-wise-var-5-results.webp"
+                width="1600"
+                height="900"
+                alt="Generation quality across four datasets"
+            /></a>
+            <figcaption>Generation quality across four datasets</figcaption>
+          </figure>
+        </div>
+      </section>
+      <footer><a href="/projects/scale-wise-var/">Full project details</a> / <a href="/#all-projects">All research projects</a></footer>
+    </main>
+  </body>
+</html>

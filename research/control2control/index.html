@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="canonical" href="https://nithin-gk.github.io/research/control2control/" />
+    <title>Control2Control | Nithin Gopalakrishnan Nair</title>
+    <meta name="description" content="Control2Control edits an image with a sketch, a pose, or a new object position." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/assets/img/nithin-portrait.webp" type="image/webp" />
+    <link rel="stylesheet" href="/assets/portfolio/stylesheet.css" />
+    <script src="/assets/portfolio/slides.js" defer></script>
+  </head>
+  <body>
+    <main class="page project-page">
+      <nav class="breadcrumb" aria-label="Site navigation">
+        <a href="/">Nithin Gopalakrishnan Nair</a>
+        <span><a href="/publications/">Publications</a> / <a href="/#all-projects">All projects</a></span>
+      </nav>
+      <header>
+        <h1>Control2Control</h1>
+        <p class="project-credit">Adobe, 2023</p>
+        <div class="links"><a href="#slides">Slides</a></div>
+      </header>
+      <p class="lead">Control2Control edits an image with a sketch, a pose, or a new object position.</p>
+      <p>
+        Drag a box to move a cup across a table. The editor compares attention patterns to locate the change, then reuses the original image’s
+        features outside that region to preserve the scene.
+      </p>
+      <figure class="research-figure">
+        <a href="/assets/img/showcase/control2control-2.webp" aria-label="Enlarge the research figure"
+          ><img
+            src="/assets/img/showcase/control2control-2.webp"
+            alt="A cup on a wooden table, boxes marking the move, and the result with the cup farther right."
+        /></a>
+        <figcaption>A cup on a wooden table, boxes marking the move, and the result with the cup farther right.</figcaption>
+      </figure>
+      <section class="deck" aria-labelledby="slides">
+        <div class="slide-nav">
+          <h2 id="slides">Slides</h2>
+          <div class="pager" hidden>
+            <button type="button" class="prev">Previous</button>
+            <span class="slide-num" role="status"></span>
+            <button type="button" class="next">Next</button>
+          </div>
+        </div>
+        <div class="slides">
+          <figure class="slide">
+            <a href="/assets/slides/control2control-1-corgi.webp" aria-label="Open slide 1 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/control2control-1-corgi.webp"
+                width="1600"
+                height="900"
+                alt="The input corgi, the sketch of sunglasses and the edited image displayed in sequence."
+            /></a>
+            <figcaption>Editing a scene with a sketch</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/control2control-2.webp" aria-label="Open slide 2 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/control2control-2.webp"
+                width="1600"
+                height="900"
+                alt="Diagram showing the original input, edited spatial condition and resulting image."
+            /></a>
+            <figcaption>Turning an edit into a spatial condition</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/control2control-3-context.webp" aria-label="Open slide 3 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/control2control-3-context.webp"
+                width="1600"
+                height="900"
+                alt="Attention-transfer diagram showing where source and target keys, values and queries enter the operation."
+            /></a>
+            <figcaption>Preserving the scene outside the edit</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/control2control-4.webp" aria-label="Open slide 4 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/control2control-4.webp"
+                width="1600"
+                height="900"
+                alt="Single-object and multi-object movement examples with the source and edited scenes."
+            /></a>
+            <figcaption>Moving objects within a scene</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/control2control-5.webp" aria-label="Open slide 5 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/control2control-5.webp"
+                width="1600"
+                height="900"
+                alt="Single-person and multi-person pose edits, shown with the guiding skeletons."
+            /></a>
+            <figcaption>Changing one or more poses</figcaption>
+          </figure>
+        </div>
+      </section>
+      <footer><a href="/projects/control2control/">Full project details</a> / <a href="/#all-projects">All research projects</a></footer>
+    </main>
+  </body>
+</html>
