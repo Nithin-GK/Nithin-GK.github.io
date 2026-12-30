@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <link rel="canonical" href="https://nithin-gk.github.io/">
+    <title>Nithin Gopalakrishnan Nair</title>
+    <meta name="author" content="Nithin Gopalakrishnan Nair">
+    <meta
+      name="description"
+      content="Nithin Gopalakrishnan Nair, research engineer at Apple. Selected work on multimodal agents, diffusion models, image restoration, and novel view synthesis."
+    >
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta property="og:title" content="Nithin Gopalakrishnan Nair">
+    <meta property="og:description" content="Research in computer vision, generative models, and multimodal learning.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="/assets/img/nithin-portrait.webp" type="image/webp">
+    <link rel="preload" href="/assets/portfolio/fonts/lato-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/portfolio/stylesheet.css">
+    <script src="/assets/portfolio/site.js" defer></script>
+    <script src="/assets/portfolio/smarttagger.min.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="bio">
+        <div class="bio-text">
+          <h1>Nithin Gopalakrishnan Nair</h1>
+          <p>
+            I’m a research engineer at <a href="https://www.apple.com/"><strong>Apple</strong></a
+            >, where I build and evaluate multimodal agents. I also develop a harness for video understanding.
+          </p>
+          <p>
+            At Google, I scaled up <a href="#novel-view-synthesis">transformer-based novel view synthesis</a> with synthetic data. At NVIDIA Research,
+            I built <a href="#smarttagger">SmartTagger</a> for 3D object part segmentation and physical property assignment.
+          </p>
+          <p>
+            I earned my Ph.D. in electrical and computer engineering at <a href="https://www.jhu.edu/">Johns Hopkins University</a> with
+            <a href="https://scholar.google.com/citations?user=AkEXTbIAAAAJ&amp;hl=en">Vishal M. Patel</a>. I received my B.Tech. and M.Tech. from
+            <a href="https://www.iitm.ac.in/">IIT Madras</a>, where I worked with
+            <a href="https://scholar.google.co.in/citations?user=jXTZEw4AAAAJ&amp;hl=en">A. N. Rajagopalan</a>.
+          </p>
+          <nav class="bio-links" aria-label="Contact and profiles">
+            <span>
+              <a href="mailto:iamnithingk@gmail.com">Email</a> / <a href="/assets/pdf/Nithin_CV.pdf">CV</a> /
+              <a href="https://scholar.google.com/citations?user=_julgEYAAAAJ">Scholar</a> /
+              <a href="#research">Papers</a>
+            </span>
+            <span class="divider">/</span>
+            <span>
+              <a href="#projects">Projects</a> / <a href="https://github.com/Nithin-GK">GitHub</a> /
+              <a href="https://www.linkedin.com/in/nithin-gk-218174137/">LinkedIn</a> /
+              <a href="https://x.com/NithinGK10">X</a>
+            </span>
+          </nav>
+        </div>
+        <a class="portrait" href="/assets/img/nithin-portrait.webp" aria-label="View full portrait">
+          <img src="/assets/img/nithin-portrait.webp" alt="Nithin Gopalakrishnan Nair" width="500" height="422" fetchpriority="high">
+        </a>
+      </header>
+
+      <section id="publications" aria-labelledby="research">
+        <div class="intro">
+          <span id="selected-publications" class="topic-link"></span>
+          <span id="generation" class="topic-link"></span>
+          <span id="3d-vision" class="topic-link"></span>
+          <span id="restoration" class="topic-link"></span>
+          <span id="perception" class="topic-link"></span>
+          <h2 id="research" tabindex="-1">Selected Research Papers</h2>
+          <p>
+            I study how to generate and restore images, reconstruct 3D scenes from a few photographs, and recognize faces at a distance. Choose a
+            topic to see all my papers in that area.
+          </p>
+          <div class="controls" hidden>
+            <div class="topics" role="group" aria-label="Filter papers by research area">
+              <button type="button" data-topic="selected" aria-pressed="true">Selected</button>
+              <button type="button" data-topic="generation" aria-pressed="false">Generation</button>
+              <button type="button" data-topic="3d" aria-pressed="false">3D vision</button>
+              <button type="button" data-topic="restoration" aria-pressed="false">Restoration</button>
+              <button type="button" data-topic="perception" aria-pressed="false">Perception</button>
+            </div>
+            <div class="tools">
+              <input
+                id="bibsearch"
+                type="search"
+                aria-label="Search papers by title, author, or venue"
+                placeholder="Title, author, venue…"
+                autocomplete="off"
+              >
+              <select aria-label="Sort papers">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+              </select>
+            </div>
+          </div>
+          <div class="results" hidden>
+            <span role="status" aria-live="polite"></span>
+            <button type="button">Clear filters</button>
+          </div>
+        </div>
+
+        {% include portfolio-papers.liquid %}
+        <div class="notes">
+          <span>* Equal contribution</span>
+          <a href="/publications/">Full list of publications</a>
+        </div>
+      </section>
+
+      <section class="projects" id="all-projects" aria-labelledby="projects">
+        <div class="project-header">
+          <h2 id="projects" tabindex="-1">Research Projects</h2>
+          <a href="#all-projects" class="project-toggle" aria-expanded="false" aria-controls="more-projects">All research projects</a>
+        </div>
+        <article class="paper" id="novel-view-synthesis-project">
+          <div class="paper-media">
+            <button class="preview" type="button" aria-label="Play the reconstructed camera view around a potted plant" aria-pressed="false">
+              <img
+                src="/assets/img/showcase/s-nvs-plant.webp"
+                alt="Two input photographs in the upper corners and a new view of the same plant and table."
+                loading="lazy"
+              >
+              <video
+                class="alternate"
+                src="/assets/video/s-nvs-plant.mp4"
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-label="A moving view around a potted plant reconstructed from two photos."
+                aria-hidden="true"
+              ></video>
+            </button>
+          </div>
+          <div class="paper-info">
+            <h3><a href="/research/novel-view-synthesis/">Scaling Novel View Synthesis (S-NVS)</a></h3>
+            <div class="venue">Google Beam · <em>ICCV</em>, 2025</div>
+            <div class="links">
+              <a href="/research/novel-view-synthesis/">project page</a> / <a href="/research/novel-view-synthesis/#slides">slides</a> /
+              <a href="https://scaling3dnvs.github.io/">demos</a> /
+              <a href="https://patents.google.com/patent/US20260268589A1/en">patent application</a>
+            </div>
+            <p class="description">
+              At Google Beam, I trained a transformer to predict how a scene looks from a new camera angle. The two photos in the upper corners are
+              the only input views.
+            </p>
+          </div>
+        </article>
+        <article class="paper" id="smarttagger">
+          <div class="paper-media">
+            <button
+              class="board-preview"
+              type="button"
+              aria-pressed="false"
+              aria-label="Skateboard illustration. Separate the deck, trucks, and wheels."
+            >
+              <img
+                src="/assets/portfolio/images/skateboard.png"
+                alt="Illustration of a skateboard with a wooden deck, metal trucks, and orange wheels."
+                loading="lazy"
+              >
+            </button>
+          </div>
+          <div class="paper-info">
+            <h3><a href="/research/nvidia-mesh-properties/">SmartTagger</a></h3>
+            <div class="venue">NVIDIA Research, 2024</div>
+            <div class="links">
+              <a href="/research/nvidia-mesh-properties/">project page</a> / <a href="/research/nvidia-mesh-properties/#slides">slides</a> /
+              <a href="https://patents.google.com/patent/US20260038283A1/en">patent application</a>
+            </div>
+            <p class="description">
+              SmartTagger segments 3D objects into parts and assigns physical properties to each one. Select the skateboard illustration to see its
+              deck, trucks, and wheels separately.
+            </p>
+          </div>
+        </article>
+        <article class="paper" id="control2control">
+          <div class="paper-media">
+            <button class="preview" type="button" aria-label="Show the original Control2Control image" aria-pressed="false">
+              <img src="/assets/portfolio/images/control2control-edited.webp" alt="A corgi wearing sunglasses added with a sketch." loading="lazy">
+              <img
+                class="alternate"
+                src="/assets/portfolio/images/control2control-original.webp"
+                alt="The same corgi before editing."
+                aria-hidden="true"
+                loading="lazy"
+              >
+            </button>
+          </div>
+          <div class="paper-info">
+            <h3><a href="/research/control2control/">Control2Control</a></h3>
+            <div class="venue">Adobe, 2023</div>
+            <div class="links"><a href="/research/control2control/">project page</a> / <a href="/research/control2control/#slides">slides</a></div>
+            <p class="description">
+              Sketch sunglasses on a dog or move a cup across a table. The editor uses changes in attention to locate the edit and preserve the
+              surrounding scene.
+            </p>
+          </div>
+        </article>
+        <article class="paper" id="unite-and-conquer-project">
+          <div class="paper-media">
+            <button class="preview" type="button" aria-label="Compare the generated portrait with the input sketch" aria-pressed="false">
+              <img
+                src="/assets/portfolio/images/unite-portrait.webp"
+                alt="A portrait of a man with brown hair generated from a sketch and a text prompt."
+                loading="lazy"
+              >
+              <img
+                class="alternate"
+                src="/assets/portfolio/images/unite-sketch.webp"
+                alt="The white-on-black sketch that guides the portrait."
+                aria-hidden="true"
+                loading="lazy"
+              >
+            </button>
+          </div>
+          <div class="paper-info">
+            <h3><a href="/research/unite-and-conquer/">Unite and Conquer</a></h3>
+            <div class="venue"><em>CVPR</em>, 2023</div>
+            <div class="links">
+              <a href="/research/unite-and-conquer/">project page</a> / <a href="/research/unite-and-conquer/#slides">slides</a> /
+              <a href="https://github.com/Nithin-GK/UniteandConquer">code</a> / <a href="https://youtu.be/N4EOwnhNzIk">video</a>
+            </div>
+            <p class="description">
+              We combine two diffusion models to generate a portrait. A sketch guides the shape of the face, while a text prompt sets details like
+              hair color.
+            </p>
+          </div>
+        </article>
+        <div id="more-projects">
+          <article class="paper project-row">
+            <a href="/research/scale-wise-var/" tabindex="-1" aria-hidden="true"
+              ><img loading="lazy" src="/assets/portfolio/images/var.webp" alt=""
+            ></a>
+            <div>
+              <h3><a href="/research/scale-wise-var/">Scale-Wise VAR</a></h3>
+              <div class="venue"><em>WACV</em>, 2027</div>
+              <p>We showed when predicting an image one resolution at a time is equivalent to discrete diffusion.</p>
+              <div class="links"><a href="/research/scale-wise-var/">project page</a> / <a href="/research/scale-wise-var/#slides">slides</a></div>
+            </div>
+          </article>
+          <article class="paper project-row">
+            <a href="/research/briar/" tabindex="-1" aria-hidden="true"><img loading="lazy" src="/assets/img/showcase/briar-1.webp" alt=""></a>
+            <div>
+              <h3><a href="/research/briar/">Long-range face recognition on BRIAR</a></h3>
+              <div class="venue"><em>FG</em>, 2025</div>
+              <p>We adapted a vision transformer to match distant, blurry faces with clear reference photos.</p>
+              <div class="links"><a href="/research/briar/">project page</a> / <a href="/research/briar/#slides">slides</a></div>
+            </div>
+          </article>
+          <article class="paper" id="gendeg-project">
+            <div class="paper-media">
+              <button class="preview" type="button" aria-label="Compare the restored tower with the hazy input" aria-pressed="false">
+                <img
+                  src="/assets/portfolio/images/gendeg-tower.webp"
+                  alt="A stone tower after dehazing with a model trained on GenDeg examples."
+                  loading="lazy"
+                >
+                <img
+                  class="alternate"
+                  src="/assets/portfolio/images/gendeg-tower-hazy.webp"
+                  alt="The original photo of the tower in heavy haze."
+                  aria-hidden="true"
+                  loading="lazy"
+                >
+              </button>
+            </div>
+            <div class="paper-info">
+              <h3><a href="/research/gendeg/">GenDeg</a></h3>
+              <div class="venue"><em>CVPR</em>, 2025</div>
+              <div class="links">
+                <a href="/research/gendeg/">project page</a> / <a href="/research/gendeg/#slides">slides</a> /
+                <a href="https://github.com/sudraj2002/GenDeg">code</a>
+              </div>
+              <p class="description">
+                We added realistic haze, rain, and blur to clean photos to train image restoration models. Select the tower to compare the restored
+                image with the hazy original.
+              </p>
+            </div>
+          </article>
+          <article class="paper project-row">
+            <a href="/research/petalface/" tabindex="-1" aria-hidden="true"
+              ><img loading="lazy" src="/assets/portfolio/images/petalface.webp" alt=""
+            ></a>
+            <div>
+              <h3><a href="/research/petalface/">PETALface</a></h3>
+              <div class="venue"><em>WACV</em>, 2025</div>
+              <p>PETALface adapts a face recognition model to blurry images by training just 0.48% of its parameters.</p>
+              <div class="links"><a href="/research/petalface/">project page</a> / <a href="/research/petalface/#slides">slides</a></div>
+            </div>
+          </article>
+          <article class="paper project-row">
+            <a href="/research/maxfusion/" tabindex="-1" aria-hidden="true"
+              ><img loading="lazy" src="/assets/portfolio/images/maxfusion.webp" alt=""
+            ></a>
+            <div>
+              <h3><a href="/research/maxfusion/">MaxFusion</a></h3>
+              <div class="venue"><em>ECCV</em>, 2024</div>
+              <p>MaxFusion combines several spatial controls in one text-to-image model without retraining.</p>
+              <div class="links"><a href="/research/maxfusion/">project page</a> / <a href="/research/maxfusion/#slides">slides</a></div>
+            </div>
+          </article>
+          <article class="paper" id="crowddiff-project">
+            <div class="paper-media">
+              <button class="preview" type="button" aria-label="Compare estimated head positions with the reference labels" aria-pressed="false">
+                <img
+                  src="/assets/portfolio/images/crowddiff-result.webp"
+                  alt="An outdoor crowd with predicted head positions marked in green."
+                  loading="lazy"
+                >
+                <img
+                  class="alternate"
+                  src="/assets/portfolio/images/crowddiff-reference.webp"
+                  alt="The same crowd with reference positions marked in blue."
+                  aria-hidden="true"
+                  loading="lazy"
+                >
+              </button>
+            </div>
+            <div class="paper-info">
+              <h3><a href="/research/crowddiff/">CrowdDiff</a></h3>
+              <div class="venue"><em>CVPR</em>, 2024</div>
+              <div class="links">
+                <a href="/research/crowddiff/">project page</a> / <a href="/research/crowddiff/#slides">slides</a> /
+                <a href="https://github.com/dylran/crowddiff">code</a>
+              </div>
+              <p class="description">
+                CrowdDiff combines several predictions of where heads appear in a crowd. Here it estimates 426 people, compared with the manual count
+                of 440.
+              </p>
+            </div>
+          </article>
+          <article class="paper project-row">
+            <a href="/research/steered-diffusion/" tabindex="-1" aria-hidden="true"
+              ><img loading="lazy" src="/assets/portfolio/images/steered.webp" alt=""
+            ></a>
+            <div>
+              <h3><a href="/research/steered-diffusion/">Steered Diffusion</a></h3>
+              <div class="venue">MERL · <em>ICCV</em>, 2023</div>
+              <p>One pretrained image generator handles six tasks, including inpainting, colorization, and super-resolution.</p>
+              <div class="links">
+                <a href="/research/steered-diffusion/">project page</a> / <a href="/research/steered-diffusion/#slides">slides</a>
+              </div>
+            </div>
+          </article>
+          <p class="more"><a href="#projects" class="close-projects">Show selected projects</a></p>
+        </div>
+      </section>
+
+      <section class="service" aria-labelledby="service">
+        <h2 id="service">Academic Service</h2>
+        <p>I’ve reviewed for CVPR, ICCV, ECCV, NeurIPS, and ICLR, as well as the IEEE journals TPAMI, TIP, and TMI.</p>
+      </section>
+      <footer>
+        Design adapted from <a href="https://github.com/jonbarron/jonbarron.github.io">Jon Barron</a> and
+        <a href="https://jeffdean.info/">Jeff Dean</a>.
+      </footer>
+    </main>
+  </body>
+</html>

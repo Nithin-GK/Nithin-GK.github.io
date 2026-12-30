@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="canonical" href="https://nithin-gk.github.io/research/briar/" />
+    <title>Long-Range Face Recognition on BRIAR | Nithin Gopalakrishnan Nair</title>
+    <meta name="description" content="We adapted a vision transformer to match distant, blurry faces with clear reference photos." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/assets/img/nithin-portrait.webp" type="image/webp" />
+    <link rel="stylesheet" href="/assets/portfolio/stylesheet.css" />
+    <script src="/assets/portfolio/slides.js" defer></script>
+  </head>
+  <body>
+    <main class="page project-page">
+      <nav class="breadcrumb" aria-label="Site navigation">
+        <a href="/">Nithin Gopalakrishnan Nair</a>
+        <span><a href="/publications/">Publications</a> / <a href="/#all-projects">All projects</a></span>
+      </nav>
+      <header>
+        <h1>Long-Range Face Recognition on BRIAR</h1>
+        <p class="project-credit">
+          FG, 2025<br /><strong>Nithin Gopalakrishnan Nair</strong>, <a href="https://kartik-3004.github.io/portfolio/">Kartik Narayan</a>, Maitreya
+          Suin, Ram Prabhakar Kathirvel, <a href="https://scholar.google.com/citations?user=iFy2JdkAAAAJ">Jennifer Xu</a>, Soraya Stevens, Joshua
+          Gleason, Nathan Shnidman, <a href="https://engineering.jhu.edu/faculty/rama-chellappa/">Rama Chellappa</a>,
+          <a href="https://scholar.google.com/citations?user=AkEXTbIAAAAJ&amp;hl=en">Vishal M. Patel</a>
+        </p>
+        <div class="links"><a href="#slides">Slides</a> / <a href="https://kartik-3004.github.io/portfolio/papers/FG2025_SwinFR.pdf">Paper</a></div>
+      </header>
+      <p class="lead">We adapted a vision transformer to match distant, blurry faces with clear reference photos.</p>
+      <p>
+        Wider crops retain useful context when a face occupies very few pixels. After fine-tuning in stages, our model ranked the correct person first
+        in 81.38% of searches on the BRIAR identification test.
+      </p>
+      <figure class="research-figure">
+        <a href="/assets/img/showcase/briar-1.webp" aria-label="Enlarge the research figure"
+          ><img
+            src="/assets/img/showcase/briar-1.webp"
+            alt="Examples of high- and low-quality face images alongside projections of their learned features."
+        /></a>
+        <figcaption>Examples of high- and low-quality face images alongside projections of their learned features.</figcaption>
+      </figure>
+      <section class="deck" aria-labelledby="slides">
+        <div class="slide-nav">
+          <h2 id="slides">Slides</h2>
+          <div class="pager" hidden>
+            <button type="button" class="prev">Previous</button>
+            <span class="slide-num" role="status"></span>
+            <button type="button" class="next">Next</button>
+          </div>
+        </div>
+        <div class="slides">
+          <figure class="slide">
+            <a href="/assets/slides/briar-1.webp" aria-label="Open slide 1 at full size"
+              ><img loading="lazy" src="/assets/slides/briar-1.webp" width="1600" height="900" alt="Recognizing faces at long range"
+            /></a>
+            <figcaption>Recognizing faces at long range</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/briar-2.webp" aria-label="Open slide 2 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/briar-2.webp"
+                width="1600"
+                height="900"
+                alt="Training diagram showing supervised pretraining, classifier alignment and full fine-tuning."
+            /></a>
+            <figcaption>Adapting the recognition model in stages</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/briar-3.webp" aria-label="Open slide 3 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/briar-3.webp"
+                width="1600"
+                height="900"
+                alt="From a long-range image through face detection and enlargement to the final recognition crop."
+            /></a>
+            <figcaption>Keeping context around small faces</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/briar-4.webp" aria-label="Open slide 4 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/briar-4.webp"
+                width="1600"
+                height="900"
+                alt="UMAP plots above the corresponding high- and low-quality face samples."
+            /></a>
+            <figcaption>The gap between high- and low-quality images</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/briar-5.webp" aria-label="Open slide 5 at full size"
+              ><img loading="lazy" src="/assets/slides/briar-5.webp" width="1600" height="900" alt="Recognition across five benchmarks"
+            /></a>
+            <figcaption>Recognition across five benchmarks</figcaption>
+          </figure>
+        </div>
+      </section>
+      <footer><a href="/projects/briar/">Full project details</a> / <a href="/#all-projects">All research projects</a></footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="canonical" href="https://nithin-gk.github.io/research/maxfusion/" />
+    <title>MaxFusion | Nithin Gopalakrishnan Nair</title>
+    <meta name="description" content="MaxFusion combines several spatial controls in one text-to-image model without retraining." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/assets/img/nithin-portrait.webp" type="image/webp" />
+    <link rel="stylesheet" href="/assets/portfolio/stylesheet.css" />
+    <script src="/assets/portfolio/slides.js" defer></script>
+  </head>
+  <body>
+    <main class="page project-page">
+      <nav class="breadcrumb" aria-label="Site navigation">
+        <a href="/">Nithin Gopalakrishnan Nair</a>
+        <span><a href="/publications/">Publications</a> / <a href="/#all-projects">All projects</a></span>
+      </nav>
+      <header>
+        <h1>MaxFusion</h1>
+        <p class="project-credit">
+          ECCV, 2024<br /><strong>Nithin Gopalakrishnan Nair</strong>,
+          <a href="https://www.microsoft.com/en-us/research/people/jevalanarasu/">Jeya Maria Jose Valanarasu</a>,
+          <a href="https://scholar.google.com/citations?user=AkEXTbIAAAAJ&amp;hl=en">Vishal M. Patel</a>
+        </p>
+        <div class="links">
+          <a href="#slides">Slides</a> / <a href="https://arxiv.org/abs/2404.09977">Paper</a> /
+          <a href="https://github.com/Nithin-GK/MaxFusion">Code</a> / <a href="https://nithin-gk.github.io/maxfusion.github.io/">Results</a>
+        </div>
+      </header>
+      <p class="lead">MaxFusion combines several spatial controls in one text-to-image model without retraining.</p>
+      <p>
+        A pose can determine how someone stands while a depth map sets the surrounding scene. MaxFusion measures how strongly each controller responds
+        in each region and blends the features accordingly.
+      </p>
+      <figure class="research-figure">
+        <a href="/assets/img/showcase/maxfusion-robot-focus.webp" aria-label="Enlarge the research figure"
+          ><img
+            src="/assets/img/showcase/maxfusion-robot-focus.webp"
+            alt="Depth and edge maps guide two robot portraits with different lighting and finishes."
+        /></a>
+        <figcaption>Depth and edge maps guide two robot portraits with different lighting and finishes.</figcaption>
+      </figure>
+      <section class="deck" aria-labelledby="slides">
+        <div class="slide-nav">
+          <h2 id="slides">Slides</h2>
+          <div class="pager" hidden>
+            <button type="button" class="prev">Previous</button>
+            <span class="slide-num" role="status"></span>
+            <button type="button" class="next">Next</button>
+          </div>
+        </div>
+        <div class="slides">
+          <figure class="slide">
+            <a href="/assets/slides/maxfusion-1-context.webp" aria-label="Open slide 1 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/maxfusion-1-context.webp"
+                width="1600"
+                height="900"
+                alt="Examples show conflicting spatial conditions and the composite images generated from them."
+            /></a>
+            <figcaption>Combining spatial conditions</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/maxfusion-2.webp" aria-label="Open slide 2 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/maxfusion-2.webp"
+                width="1600"
+                height="900"
+                alt="ControlNet variance maps at successive intermediate layers for several conditions."
+            /></a>
+            <figcaption>Finding the strongest conditioning signal</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/maxfusion-4.webp" aria-label="Open slide 3 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/maxfusion-4.webp"
+                width="1600"
+                height="900"
+                alt="Two conditional branches merge within the denoiser, with the feature-fusion operation shown in detail."
+            /></a>
+            <figcaption>Merging features during denoising</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/maxfusion-4-results.webp" aria-label="Open slide 4 at full size"
+              ><img loading="lazy" src="/assets/slides/maxfusion-4-results.webp" width="1600" height="900" alt="Testing conflicting conditions"
+            /></a>
+            <figcaption>Testing conflicting conditions</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/maxfusion-5.webp" aria-label="Open slide 5 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/maxfusion-5.webp"
+                width="1600"
+                height="900"
+                alt="Edge or depth and segmentation conditions beside outputs from baseline methods and MaxFusion."
+            /></a>
+            <figcaption>Generating from complementary controls</figcaption>
+          </figure>
+        </div>
+      </section>
+      <footer><a href="/projects/maxfusion/">Full project details</a> / <a href="/#all-projects">All research projects</a></footer>
+    </main>
+  </body>
+</html>

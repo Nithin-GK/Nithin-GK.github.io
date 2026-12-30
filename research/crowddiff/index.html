@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="canonical" href="https://nithin-gk.github.io/research/crowddiff/" />
+    <title>CrowdDiff | Nithin Gopalakrishnan Nair</title>
+    <meta name="description" content="CrowdDiff counts people in dense scenes by combining several predictions of where heads appear." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/assets/img/nithin-portrait.webp" type="image/webp" />
+    <link rel="stylesheet" href="/assets/portfolio/stylesheet.css" />
+    <script src="/assets/portfolio/slides.js" defer></script>
+  </head>
+  <body>
+    <main class="page project-page">
+      <nav class="breadcrumb" aria-label="Site navigation">
+        <a href="/">Nithin Gopalakrishnan Nair</a>
+        <span><a href="/publications/">Publications</a> / <a href="/#all-projects">All projects</a></span>
+      </nav>
+      <header>
+        <h1>CrowdDiff</h1>
+        <p class="project-credit">
+          CVPR, 2024<br /><a href="https://dylran.github.io/">Yasiru Ranasinghe</a>, <strong>Nithin Gopalakrishnan Nair</strong>,
+          <a href="https://www.wgcban.com/">Wele Gedara Chaminda Bandara</a>,
+          <a href="https://scholar.google.com/citations?user=AkEXTbIAAAAJ&amp;hl=en">Vishal M. Patel</a>
+        </p>
+        <div class="links">
+          <a href="#slides">Slides</a> / <a href="https://arxiv.org/abs/2303.12790">Paper</a> /
+          <a href="https://github.com/dylran/crowddiff">Code</a> / <a href="https://dylran.github.io/crowddiff.github.io/">Results</a>
+        </div>
+      </header>
+      <p class="lead">CrowdDiff counts people in dense scenes by combining several predictions of where heads appear.</p>
+      <p>
+        Each predicted density map can reveal people missed in another. Merging eight maps and removing duplicate detections reduced the average
+        counting error from about 75 to 67 people per image on UCF-QNRF.
+      </p>
+      <figure class="research-figure">
+        <a href="/assets/img/showcase/crowddiff-1.webp" aria-label="Enlarge the research figure"
+          ><img
+            src="/assets/img/showcase/crowddiff-1.webp"
+            alt="A crowded outdoor scene with predicted head locations, comparison maps, and enlarged details."
+        /></a>
+        <figcaption>A crowded outdoor scene with predicted head locations, comparison maps, and enlarged details.</figcaption>
+      </figure>
+      <section class="deck" aria-labelledby="slides">
+        <div class="slide-nav">
+          <h2 id="slides">Slides</h2>
+          <div class="pager" hidden>
+            <button type="button" class="prev">Previous</button>
+            <span class="slide-num" role="status"></span>
+            <button type="button" class="next">Next</button>
+          </div>
+        </div>
+        <div class="slides">
+          <figure class="slide">
+            <a href="/assets/slides/crowddiff-1.webp" aria-label="Open slide 1 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/crowddiff-1.webp"
+                width="1600"
+                height="900"
+                alt="Crowd image and density-map comparisons showing estimated counts for the same scene."
+            /></a>
+            <figcaption>Counting from several density maps</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/crowddiff-2.webp" aria-label="Open slide 2 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/crowddiff-2.webp"
+                width="1600"
+                height="900"
+                alt="CrowdDiff pipeline with the input image, counting branch, denoiser and output density map."
+            /></a>
+            <figcaption>Denoising a crowd-density map</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/crowddiff-3.webp" aria-label="Open slide 3 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/crowddiff-3.webp"
+                width="1600"
+                height="900"
+                alt="Schematic of the neighborhood and rejection radii, with accepted points in green and rejected points in red."
+            /></a>
+            <figcaption>Merging head locations</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/crowddiff-4.webp" aria-label="Open slide 4 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/crowddiff-4.webp"
+                width="1600"
+                height="900"
+                alt="Crowd examples with successive refinements and the final fused map."
+            /></a>
+            <figcaption>Combining different samples</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/crowddiff-5.webp" aria-label="Open slide 5 at full size"
+              ><img loading="lazy" src="/assets/slides/crowddiff-5.webp" width="1600" height="900" alt="Counting accuracy and runtime"
+            /></a>
+            <figcaption>Counting accuracy and runtime</figcaption>
+          </figure>
+        </div>
+      </section>
+      <footer><a href="/projects/crowddiff/">Full project details</a> / <a href="/#all-projects">All research projects</a></footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="canonical" href="https://nithin-gk.github.io/research/unite-and-conquer/" />
+    <title>Unite and Conquer | Nithin Gopalakrishnan Nair</title>
+    <meta name="description" content="Unite and Conquer lets independently trained diffusion models guide different aspects of the same image." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/assets/img/nithin-portrait.webp" type="image/webp" />
+    <link rel="stylesheet" href="/assets/portfolio/stylesheet.css" />
+    <script src="/assets/portfolio/slides.js" defer></script>
+  </head>
+  <body>
+    <main class="page project-page">
+      <nav class="breadcrumb" aria-label="Site navigation">
+        <a href="/">Nithin Gopalakrishnan Nair</a>
+        <span><a href="/publications/">Publications</a> / <a href="/#all-projects">All projects</a></span>
+      </nav>
+      <header>
+        <h1>Unite and Conquer</h1>
+        <p class="project-credit">
+          CVPR, 2023<br /><strong>Nithin Gopalakrishnan Nair</strong>, <a href="https://www.wgcban.com/">Wele Gedara Chaminda Bandara</a>,
+          <a href="https://scholar.google.com/citations?user=AkEXTbIAAAAJ&amp;hl=en">Vishal M. Patel</a>
+        </p>
+        <div class="links">
+          <a href="#slides">Slides</a> / <a href="https://arxiv.org/abs/2212.00793">Paper</a> /
+          <a href="https://github.com/Nithin-GK/UniteandConquer">Code</a> / <a href="https://youtu.be/N4EOwnhNzIk">Video</a>
+        </div>
+      </header>
+      <p class="lead">Unite and Conquer lets independently trained diffusion models guide different aspects of the same image.</p>
+      <p>
+        A sketch can set the shape of a face while text specifies the hair color. We combine predictions as the image takes shape, so each input has
+        its own adjustable influence.
+      </p>
+      <figure class="research-figure">
+        <a href="/assets/img/showcase/unite-curated-lead.webp" aria-label="Enlarge the research figure"
+          ><img src="/assets/img/showcase/unite-curated-lead.webp" alt="A face map and a sketch each guide two portraits with different hair colors."
+        /></a>
+        <figcaption>A face map and a sketch each guide two portraits with different hair colors.</figcaption>
+      </figure>
+      <section class="deck" aria-labelledby="slides">
+        <div class="slide-nav">
+          <h2 id="slides">Slides</h2>
+          <div class="pager" hidden>
+            <button type="button" class="prev">Previous</button>
+            <span class="slide-num" role="status"></span>
+            <button type="button" class="next">Next</button>
+          </div>
+        </div>
+        <div class="slides">
+          <figure class="slide">
+            <a href="/assets/slides/unite-and-conquer-1-context.webp" aria-label="Open slide 1 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/unite-and-conquer-1-context.webp"
+                width="1600"
+                height="900"
+                alt="Original face generation panels show semantic maps or sketches, prompts, generated images and the TediGAN comparison where applicable."
+            /></a>
+            <figcaption>Combining conditions at inference time</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/unite-and-conquer-2-context.webp" aria-label="Open slide 2 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/unite-and-conquer-2-context.webp"
+                width="1600"
+                height="900"
+                alt="Diagrams of training separate conditional models or training one shared model on different conditions."
+            /></a>
+            <figcaption>Training the conditions separately</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/unite-and-conquer-3.webp" aria-label="Open slide 3 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/unite-and-conquer-3.webp"
+                width="1600"
+                height="900"
+                alt="Class-and-text generations compared with CompGen, with the class label and scene prompt above each example."
+            /></a>
+            <figcaption>Combining models trained on different data</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/unite-and-conquer-4-context.webp" aria-label="Open slide 4 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/unite-and-conquer-4-context.webp"
+                width="1600"
+                height="900"
+                alt="A grid pairs the class “lion” with the text “a mountain.” Rows vary reliability and columns vary class and text guidance."
+            /></a>
+            <figcaption>Balancing the models’ contributions</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/unite-and-conquer-5-results.webp" aria-label="Open slide 5 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/unite-and-conquer-5-results.webp"
+                width="1600"
+                height="900"
+                alt="Class accuracy under joint conditioning"
+            /></a>
+            <figcaption>Class accuracy under joint conditioning</figcaption>
+          </figure>
+        </div>
+      </section>
+      <footer><a href="/projects/unite-and-conquer/">Full project details</a> / <a href="/#all-projects">All research projects</a></footer>
+    </main>
+  </body>
+</html>

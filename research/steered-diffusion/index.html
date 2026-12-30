@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="canonical" href="https://nithin-gk.github.io/research/steered-diffusion/" />
+    <title>Steered Diffusion | Nithin Gopalakrishnan Nair</title>
+    <meta name="description" content="One pretrained image generator handles six tasks, including inpainting, colorization, and super-resolution." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/assets/img/nithin-portrait.webp" type="image/webp" />
+    <link rel="stylesheet" href="/assets/portfolio/stylesheet.css" />
+    <script src="/assets/portfolio/slides.js" defer></script>
+  </head>
+  <body>
+    <main class="page project-page">
+      <nav class="breadcrumb" aria-label="Site navigation">
+        <a href="/">Nithin Gopalakrishnan Nair</a>
+        <span><a href="/publications/">Publications</a> / <a href="/#all-projects">All projects</a></span>
+      </nav>
+      <header>
+        <h1>Steered Diffusion</h1>
+        <p class="project-credit">
+          MERL, 2022 · ICCV 2023<br /><strong>Nithin Gopalakrishnan Nair</strong>, <a href="https://merl.com/people/cherian">Anoop Cherian</a>,
+          <a href="https://merl.com/people/slohit">Suhas Lohit</a>, <a href="https://www.merl.com/people/yewang">Ye Wang</a>,
+          <a href="https://www.merl.com/people/koike">Toshiaki Koike-Akino</a>,
+          <a href="https://scholar.google.com/citations?user=AkEXTbIAAAAJ&amp;hl=en">Vishal M. Patel</a>,
+          <a href="https://merl.com/people/tmarks">Tim K. Marks</a>
+        </p>
+        <div class="links">
+          <a href="#slides">Slides</a> / <a href="https://arxiv.org/abs/2310.00224">Paper</a> /
+          <a href="https://github.com/merlresearch/SteeredDiffusion">Code</a> /
+          <a href="https://merl.com/research/highlights/steered-diffusion">MERL overview</a>
+        </div>
+      </header>
+      <p class="lead">One pretrained image generator handles six tasks, including inpainting, colorization, and super-resolution.</p>
+      <p>
+        At each denoising step, we compare the predicted image with the requested result and use the error to guide the next step. For inpainting,
+        this keeps the visible pixels consistent while the model fills in the gaps.
+      </p>
+      <figure class="research-figure">
+        <a href="/assets/img/showcase/steered-main-figure.webp" aria-label="Enlarge the research figure"
+          ><img
+            src="/assets/img/showcase/steered-main-figure.webp"
+            alt="Masked portraits and cupcakes beside completed versions, followed by faces generated from segmentation maps."
+        /></a>
+        <figcaption>Masked portraits and cupcakes beside completed versions, followed by faces generated from segmentation maps.</figcaption>
+      </figure>
+      <section class="deck" aria-labelledby="slides">
+        <div class="slide-nav">
+          <h2 id="slides">Slides</h2>
+          <div class="pager" hidden>
+            <button type="button" class="prev">Previous</button>
+            <span class="slide-num" role="status"></span>
+            <button type="button" class="next">Next</button>
+          </div>
+        </div>
+        <div class="slides">
+          <figure class="slide">
+            <a href="/assets/slides/steered-diffusion-1.webp" aria-label="Open slide 1 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/steered-diffusion-1.webp"
+                width="1600"
+                height="900"
+                alt="Examples compare inpainting and semantic generation, showing each input condition beside generated samples."
+            /></a>
+            <figcaption>Guiding a pretrained generator</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/steered-diffusion-2.webp" aria-label="Open slide 2 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/steered-diffusion-2.webp"
+                width="1600"
+                height="900"
+                alt="Two schematics show the denoising process and the implicit steering loss used within it."
+            /></a>
+            <figcaption>Steering the clean-image estimate</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/steered-diffusion-3-context.webp" aria-label="Open slide 3 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/steered-diffusion-3-context.webp"
+                width="1600"
+                height="900"
+                alt="Low-resolution and grayscale inputs beside reconstructions from baseline methods and the single- and multi-step Steered Diffusion variants."
+            /></a>
+            <figcaption>Restoration during sampling</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/steered-diffusion-4.webp" aria-label="Open slide 4 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/steered-diffusion-4.webp"
+                width="1600"
+                height="900"
+                alt="The same face edited using different text descriptions, with the original input at left."
+            /></a>
+            <figcaption>Editing with text and identity constraints</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/steered-diffusion-5-results.webp" aria-label="Open slide 5 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/steered-diffusion-5-results.webp"
+                width="1600"
+                height="900"
+                alt="Results across four conditional tasks"
+            /></a>
+            <figcaption>Results across four conditional tasks</figcaption>
+          </figure>
+        </div>
+      </section>
+      <footer><a href="/projects/steered-diffusion/">Full project details</a> / <a href="/#all-projects">All research projects</a></footer>
+    </main>
+  </body>
+</html>

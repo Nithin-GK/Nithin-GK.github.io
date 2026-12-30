@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <link rel="canonical" href="https://nithin-gk.github.io/publications/">
+    <title>Publications | Nithin Gopalakrishnan Nair</title>
+    <meta name="author" content="Nithin Gopalakrishnan Nair">
+    <meta
+      name="description"
+      content="Publications and preprints by Nithin Gopalakrishnan Nair on image generation, 3D vision, image restoration, and visual perception."
+    >
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/assets/img/nithin-portrait.webp" type="image/webp">
+    <link rel="preload" href="/assets/portfolio/fonts/lato-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/portfolio/stylesheet.css">
+    <script src="/assets/portfolio/site.js" defer></script>
+  </head>
+  <body>
+    <main class="page publication-page">
+      <nav class="breadcrumb" aria-label="Site navigation">
+        <a href="/">Nithin Gopalakrishnan Nair</a>
+        <span><a href="/#research">Selected papers</a> / <a href="/#all-projects">All projects</a></span>
+      </nav>
+      <section id="publications" aria-labelledby="research">
+        <div class="intro">
+          <span id="generation" class="topic-link"></span>
+          <span id="3d-vision" class="topic-link"></span>
+          <span id="restoration" class="topic-link"></span>
+          <span id="perception" class="topic-link"></span>
+          <h1 id="research" tabindex="-1">Publications</h1>
+          <div class="controls" hidden>
+            <div class="topics" role="group" aria-label="Filter papers by research area">
+              <button type="button" data-topic="all" aria-pressed="true">All</button>
+              <button type="button" data-topic="generation" aria-pressed="false">Generation</button>
+              <button type="button" data-topic="3d" aria-pressed="false">3D vision</button>
+              <button type="button" data-topic="restoration" aria-pressed="false">Restoration</button>
+              <button type="button" data-topic="perception" aria-pressed="false">Perception</button>
+            </div>
+            <div class="tools">
+              <input
+                id="bibsearch"
+                type="search"
+                aria-label="Search papers by title, author, or venue"
+                placeholder="Title, author, venue…"
+                autocomplete="off"
+              >
+              <select aria-label="Sort papers">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+              </select>
+            </div>
+          </div>
+          <div class="results" hidden>
+            <span role="status" aria-live="polite"></span>
+            <button type="button">Clear filters</button>
+          </div>
+        </div>
+
+        {% include portfolio-papers.liquid %}
+        <div class="notes">
+          <span>* Equal contribution</span>
+          <a href="/#research">Back to selected papers</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

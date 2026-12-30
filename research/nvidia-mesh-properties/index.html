@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="canonical" href="https://nithin-gk.github.io/research/nvidia-mesh-properties/" />
+    <title>SmartTagger | Nithin Gopalakrishnan Nair</title>
+    <meta name="description" content="SmartTagger segments 3D objects into parts and assigns physical properties to each part." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/assets/img/nithin-portrait.webp" type="image/webp" />
+    <link rel="stylesheet" href="/assets/portfolio/stylesheet.css" />
+    <script src="/assets/portfolio/slides.js" defer></script>
+    <script src="/assets/portfolio/smarttagger.min.js" defer></script>
+  </head>
+  <body>
+    <main class="page project-page">
+      <nav class="breadcrumb" aria-label="Site navigation">
+        <a href="/">Nithin Gopalakrishnan Nair</a>
+        <span><a href="/publications/">Publications</a> / <a href="/#all-projects">All projects</a></span>
+      </nav>
+      <header>
+        <h1>SmartTagger</h1>
+        <p class="project-credit">NVIDIA Research, 2024</p>
+        <div class="links"><a href="#slides">Slides</a> / <a href="https://patents.google.com/patent/US20260038283A1/en">Patent application</a></div>
+      </header>
+      <div class="showcase">
+        <div>
+          <h2>3D object part segmentation and physical property assignment</h2>
+          <p>
+            A dresser can have a wooden frame and metal handles. SmartTagger identifies those parts across multiple views and predicts what each is
+            made of.
+          </p>
+          <p>
+            We use the predicted materials to assign physical properties to each part. Combining those properties with the object’s geometry helps us
+            estimate its mass.
+          </p>
+        </div>
+        <figure>
+          <button
+            class="board-preview"
+            type="button"
+            aria-pressed="false"
+            aria-label="Skateboard illustration. Separate the deck, trucks, and wheels."
+          >
+            <img src="/assets/portfolio/images/skateboard.png" alt="Skateboard illustration" loading="lazy" />
+          </button>
+          <figcaption>Interactive illustration. Select the skateboard to separate its parts.</figcaption>
+        </figure>
+      </div>
+      <h2>SmartTagger results</h2>
+      <figure class="research-figure">
+        <a href="/assets/img/showcase/nvidia-mesh-properties-1.webp" aria-label="Enlarge the research figure"
+          ><img
+            src="/assets/img/showcase/nvidia-mesh-properties-1.webp"
+            alt="Color-coded parts of a skateboard, guitar, and other objects beside predicted materials for a dresser and stool."
+        /></a>
+        <figcaption>Color-coded parts of a skateboard, guitar, and other objects beside predicted materials for a dresser and stool.</figcaption>
+      </figure>
+      <section class="deck" aria-labelledby="slides">
+        <div class="slide-nav">
+          <h2 id="slides">Slides</h2>
+          <div class="pager" hidden>
+            <button type="button" class="prev">Previous</button>
+            <span class="slide-num" role="status"></span>
+            <button type="button" class="next">Next</button>
+          </div>
+        </div>
+        <div class="slides">
+          <figure class="slide">
+            <a href="/assets/slides/nvidia-mesh-properties-1.webp" aria-label="Open slide 1 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/nvidia-mesh-properties-1.webp"
+                width="1600"
+                height="900"
+                alt="Examples of 3D part segmentation and zero-shot material estimates on furniture and other objects."
+            /></a>
+            <figcaption>Estimating materials for 3D objects</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/nvidia-mesh-properties-2.webp" aria-label="Open slide 2 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/nvidia-mesh-properties-2.webp"
+                width="1600"
+                height="900"
+                alt="The pipeline takes a 3D representation through feature aggregation and part segmentation to material estimates."
+            /></a>
+            <figcaption>From geometry to material-aware parts</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/nvidia-mesh-properties-3.webp" aria-label="Open slide 3 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/nvidia-mesh-properties-3.webp"
+                width="1600"
+                height="900"
+                alt="Feature aggregation pipeline showing multiview renderings, a vision encoder and features projected onto the surface."
+            /></a>
+            <figcaption>Linking features across viewpoints</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/nvidia-mesh-properties-4.webp" aria-label="Open slide 4 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/nvidia-mesh-properties-4.webp"
+                width="1600"
+                height="900"
+                alt="The draft’s pipeline groups candidate 3D parts and uses multimodal reasoning to label them."
+            /></a>
+            <figcaption>Identifying the parts and materials</figcaption>
+          </figure>
+          <figure class="slide">
+            <a href="/assets/slides/nvidia-mesh-properties-5-results.webp" aria-label="Open slide 5 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/nvidia-mesh-properties-5-results.webp"
+                width="1600"
+                height="900"
+                alt="Estimating mass on ABO-500"
+            /></a>
+            <figcaption>Estimating mass on ABO-500</figcaption>
+          </figure>
+        </div>
+      </section>
+      <footer><a href="/projects/nvidia-mesh-properties/">Full project details</a> / <a href="/#all-projects">All research projects</a></footer>
+    </main>
+  </body>
+</html>
