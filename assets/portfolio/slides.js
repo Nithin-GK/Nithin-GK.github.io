@@ -12,7 +12,20 @@ function selectSlide(i) {
   next.disabled = current === slides.length - 1;
 }
 controls.hidden = false;
+function showLinkedSlide() {
+  const target = document.getElementById(location.hash.slice(1));
+  const index = slides.indexOf(target);
+  if (index >= 0 || location.hash === "#slides" || !location.hash) {
+    selectSlide(Math.max(0, index));
+  }
+}
 selectSlide(0);
+showLinkedSlide();
+window.addEventListener("hashchange", showLinkedSlide);
+for (const link of document.querySelectorAll('a[href^="#"]')) {
+  const index = slides.indexOf(document.getElementById(link.hash.slice(1)));
+  if (index >= 0) link.addEventListener("click", () => selectSlide(index));
+}
 prev.addEventListener("click", () => selectSlide(current - 1));
 next.addEventListener("click", () => selectSlide(current + 1));
 document.addEventListener("keydown", (event) => {

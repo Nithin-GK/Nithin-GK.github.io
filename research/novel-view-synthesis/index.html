@@ -25,7 +25,8 @@
           <a href="https://stephenlombardi.github.io/">Stephen Lombardi</a>, <a href="https://jungyeonpark.com/">Jungyeon Park</a>
         </p>
         <div class="links">
-          <a href="#slides">Slides</a> / <a href="https://arxiv.org/abs/2509.06950">Paper</a> / <a href="https://scaling3dnvs.github.io/">Demos</a> /
+          <a href="#slides">Slides</a> / <a href="#pca">PCA</a> / <a href="/assets/slides/novel-view-synthesis.pdf">Slide PDF</a> /
+          <a href="https://arxiv.org/abs/2509.06950">Paper</a> / <a href="https://scaling3dnvs.github.io/">Demos</a> /
           <a href="https://patents.google.com/patent/US20260268589A1/en">Patent application</a>
         </div>
       </header>
@@ -96,14 +97,42 @@
             /></a>
             <figcaption>Separating source and target tokens</figcaption>
           </figure>
+          <figure class="slide" id="pca">
+            <a href="/assets/slides/google-nvs-pca-early.webp" aria-label="Open slide 4 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/google-nvs-pca-early.webp"
+                width="1600"
+                height="900"
+                alt="PCA maps at layers 1, 4 and 8. LVSM shows smooth gradients in both rows. In Tok-D, the tree line is visible in the source row from the first layer."
+            /></a>
+            <figcaption>
+              Source and target features at layers 1, 4 and 8.
+              <a href="/assets/img/publication_preview/downloaded_gifs/scaling_pca.png">View all 24 layers</a>
+            </figcaption>
+          </figure>
+          <figure class="slide" id="pca-late">
+            <a href="/assets/slides/google-nvs-pca-late.webp" aria-label="Open slide 5 at full size"
+              ><img
+                loading="lazy"
+                src="/assets/slides/google-nvs-pca-late.webp"
+                width="1600"
+                height="900"
+                alt="PCA maps at layers 14, 18 and 24. LVSM shows similar patterns in both rows. The Tok-D target map traces the tree line by layer 18."
+            /></a>
+            <figcaption>
+              Source and target features at layers 14, 18 and 24.
+              <a href="/assets/img/publication_preview/downloaded_gifs/scaling_pca.png">View all 24 layers</a>
+            </figcaption>
+          </figure>
           <figure class="slide">
-            <a href="/assets/slides/google-nvs-4-context.webp" aria-label="Open slide 4 at full size"
+            <a href="/assets/slides/google-nvs-4-context.webp" aria-label="Open slide 6 at full size"
               ><img loading="lazy" src="/assets/slides/google-nvs-4-context.webp" width="1600" height="900" alt="Reconstruction on real scenes"
             /></a>
             <figcaption>Reconstruction on real scenes</figcaption>
           </figure>
           <figure class="slide">
-            <a href="/assets/slides/google-nvs-5.webp" aria-label="Open slide 5 at full size"
+            <a href="/assets/slides/google-nvs-5.webp" aria-label="Open slide 7 at full size"
               ><img
                 loading="lazy"
                 src="/assets/slides/google-nvs-5.webp"
